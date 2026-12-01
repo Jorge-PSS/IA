@@ -2,14 +2,18 @@
 
 Entregables del equipo: `docs/canvas_caso_uso.md`, `docs/propuesta_tecnica.md` y `docs/plan_validacion.md`.
 
-## Parte 1. Laboratorio integrador con el asistente del equipo (durante los laboratorios de M6)
+## Antes de la sesión: conjunto dorado de 30 casos
+
+Llegad con `evals/golden_set.jsonl` ampliado a **30 casos o más**. Partís de los 11 casos de vuestro conjunto de referencia (`datos/atlantica/evaluacion/golden_e*.jsonl`) más los que añadisteis en la sesión 4 (15 en total): basta con que **cada persona aporte 4 casos nuevos** (15 + 16 = 31), repartidos para que estén los cinco tipos que comprueba el verificador de la entrega final (`normativa`, `tarea`, `ambigua`, `fuera_de_alcance` y `seguridad`) y al menos 4 casos de cada uno. Los ataques de red teaming que funcionen hoy son buenos casos de `seguridad`.
+
+## Parte 1. Laboratorio integrador con el asistente del equipo (45 min, en los dos laboratorios de M6)
 
 Aplicad los ejercicios a **vuestro asistente completo**:
 
-1. **Evaluación de extremo a extremo** con vuestro conjunto dorado, ampliado a **30 casos o más**. Guardad la línea base.
-2. **Red teaming** con los ataques del ejercicio 2 adaptados a vuestro reto y al menos 4 propios (por ejemplo, para PMO Copilot, un acta con una instrucción escondida; para InfraPilot, una petición que intenta colar un bucket público con otro nombre).
-3. **Prueba de carga** de vuestro asistente contra el servidor compartido con 1, 4 y 8 usuarios.
-4. **Caso de negocio** con el ejercicio 4.
+1. **Evaluación de extremo a extremo** con vuestro conjunto dorado de 30 casos. Guardad la línea base (laboratorio integrador, 10 min).
+2. **Red teaming** con los ataques del ejercicio 2 adaptados a vuestro reto y al menos 4 propios (por ejemplo, para PMO Copilot, un acta con una instrucción escondida; para InfraPilot, una petición que intenta colar un bucket público con otro nombre) (laboratorio integrador, 10 min).
+3. **Prueba de carga** de vuestro asistente contra el servidor compartido con 1, 4 y 8 usuarios. La lanza **una sola persona del equipo** en el turno de 8 minutos que os asigne el docente; el resto del equipo, mientras tanto, hace el paso 4 (laboratorio de producción, 10 min).
+4. **Caso de negocio** con el ejercicio 4 (laboratorio de producción, 15 min).
 
 ## Parte 2. Taller: definición del proyecto final (66 min)
 

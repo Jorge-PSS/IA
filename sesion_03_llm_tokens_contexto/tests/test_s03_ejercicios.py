@@ -33,7 +33,7 @@ def test_ej1_estimar_coste():
 
 
 def test_ej1_coste_mensual():
-    assert ej1.coste_mensual(300, 2000, 400, 0.40, 1.60) == 9.24
+    assert ej1.coste_mensual(300, 2000, 400, 0.40, 1.60) == 9.5  # con el coste por petición redondeado saldría 9.24
     assert ej1.coste_mensual(100, 1000, 0, 1.0, 0, dias=30) == 3.0
 
 

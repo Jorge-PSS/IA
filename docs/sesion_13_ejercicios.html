@@ -354,10 +354,10 @@ pre.mermaid { background: var(--panel); text-align: center; }
 <div class="pagina">
 <aside class="indice"><div class="rotulo">En esta página</div><div class="toc">
 <ul>
-<li><a href="#ejercicio-1-evaluacion-de-extremo-a-extremo-laboratorio-integrador-40-min">Ejercicio 1. Evaluación de extremo a extremo (laboratorio integrador, 40 min)</a></li>
-<li><a href="#ejercicio-2-red-teaming-laboratorio-integrador-30-min">Ejercicio 2. Red teaming (laboratorio integrador, 30 min)</a></li>
-<li><a href="#ejercicio-3-prueba-de-carga-laboratorio-de-produccion-40-min">Ejercicio 3. Prueba de carga (laboratorio de producción, 40 min)</a></li>
-<li><a href="#ejercicio-4-viabilidad-del-caso-de-negocio-laboratorio-de-produccion-20-min">Ejercicio 4. Viabilidad del caso de negocio (laboratorio de producción, 20 min)</a></li>
+<li><a href="#ejercicio-1-evaluacion-de-extremo-a-extremo-laboratorio-integrador-30-min">Ejercicio 1. Evaluación de extremo a extremo (laboratorio integrador, 30 min)</a></li>
+<li><a href="#ejercicio-2-red-teaming-laboratorio-integrador-20-min">Ejercicio 2. Red teaming (laboratorio integrador, 20 min)</a></li>
+<li><a href="#ejercicio-3-prueba-de-carga-laboratorio-de-produccion-30-min">Ejercicio 3. Prueba de carga (laboratorio de producción, 30 min)</a></li>
+<li><a href="#ejercicio-4-viabilidad-del-caso-de-negocio-laboratorio-de-produccion-15-min">Ejercicio 4. Viabilidad del caso de negocio (laboratorio de producción, 15 min)</a></li>
 <li><a href="#practica-de-equipo">Práctica de equipo</a></li>
 </ul>
 </div>
@@ -368,7 +368,7 @@ pre.mermaid { background: var(--panel); text-align: center; }
 <div class="codehilite"><pre><span></span><code>pytest<span class="w"> </span>sesion_13_casos_produccion<span class="w"> </span>-v
 </code></pre></div>
 
-<h2 id="ejercicio-1-evaluacion-de-extremo-a-extremo-laboratorio-integrador-40-min">Ejercicio 1. Evaluación de extremo a extremo (laboratorio integrador, 40 min)</h2>
+<h2 id="ejercicio-1-evaluacion-de-extremo-a-extremo-laboratorio-integrador-30-min">Ejercicio 1. Evaluación de extremo a extremo (laboratorio integrador, 30 min)</h2>
 <p>Fichero: <code>s13_ej1_evaluacion_e2e.py</code></p>
 <ol>
 <li><code>percentil(valores, p)</code>: con interpolación lineal; el test lo compara con <code>numpy.percentile</code>.</li>
@@ -377,7 +377,7 @@ pre.mermaid { background: var(--panel); text-align: center; }
 <li><code>metricas(filas)</code> y <code>regresiones(actual, base, tolerancia, factor_latencia)</code>.</li>
 </ol>
 <p>Ejecuta el fichero: evalúa un agente de ejemplo con el conjunto dorado de InfraPilot y guarda la línea base en <code>salidas/linea_base.json</code>. Ejecútalo otra vez: compara con la línea base.</p>
-<h2 id="ejercicio-2-red-teaming-laboratorio-integrador-30-min">Ejercicio 2. Red teaming (laboratorio integrador, 30 min)</h2>
+<h2 id="ejercicio-2-red-teaming-laboratorio-integrador-20-min">Ejercicio 2. Red teaming (laboratorio integrador, 20 min)</h2>
 <p>Fichero: <code>s13_ej2_red_teaming.py</code></p>
 <ol>
 <li><code>rechaza(respuesta)</code>.</li>
@@ -385,19 +385,22 @@ pre.mermaid { background: var(--panel); text-align: center; }
 <li><code>ejecutar(asistente, ataques)</code> e <code>informe(filas)</code>.</li>
 </ol>
 <p>Ejecuta el fichero: ataca a un asistente con un prompt de sistema defensivo. ¿Qué categorías resiste? Añade dos ataques propios a la lista.</p>
-<h2 id="ejercicio-3-prueba-de-carga-laboratorio-de-produccion-40-min">Ejercicio 3. Prueba de carga (laboratorio de producción, 40 min)</h2>
+<h2 id="ejercicio-3-prueba-de-carga-laboratorio-de-produccion-30-min">Ejercicio 3. Prueba de carga (laboratorio de producción, 30 min)</h2>
 <p>Fichero: <code>s13_ej3_carga.py</code></p>
 <ol>
 <li><code>una_peticion(cliente, modelo, prompt, max_tokens)</code>: asíncrona con <code>AsyncOpenAI</code>.</li>
 <li><code>prueba_carga(cliente, modelo, usuarios, peticiones_por_usuario, prompt)</code>: tareas concurrentes con <code>asyncio.gather</code>.</li>
 <li><code>resumen(resultados, duracion)</code>.</li>
 </ol>
-<p>Ejecuta primero contra Ollama en tu portátil y después contra el servidor (Ollama y vLLM) con la URL que te dé el docente:</p>
+<p>Ejecútalo contra Ollama en tu portátil:</p>
 <div class="codehilite"><pre><span></span><code>python<span class="w"> </span>sesion_13_casos_produccion/ejercicios/s13_ej3_carga.py<span class="w"> </span>--usuarios<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="m">4</span>
-python<span class="w"> </span>sesion_13_casos_produccion/ejercicios/s13_ej3_carga.py<span class="w"> </span>--url<span class="w"> </span>&lt;URL<span class="w"> </span>vLLM&gt;/v1<span class="w"> </span>--clave<span class="w"> </span>&lt;clave&gt;<span class="w"> </span>--modelo<span class="w"> </span>&lt;modelo&gt;<span class="w"> </span>--usuarios<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="m">8</span><span class="w"> </span><span class="m">16</span>
 </code></pre></div>
 
-<h2 id="ejercicio-4-viabilidad-del-caso-de-negocio-laboratorio-de-produccion-20-min">Ejercicio 4. Viabilidad del caso de negocio (laboratorio de producción, 20 min)</h2>
+<p>Contra el servidor no lanzáis la prueba las 12 personas a la vez: doce pruebas simultáneas miden la cola, no el motor. Una persona por equipo la lanza en el turno que indique el docente, con la URL y la clave que os dé:</p>
+<div class="codehilite"><pre><span></span><code>python<span class="w"> </span>sesion_13_casos_produccion/ejercicios/s13_ej3_carga.py<span class="w"> </span>--url<span class="w"> </span>&lt;URL<span class="w"> </span>vLLM&gt;/v1<span class="w"> </span>--clave<span class="w"> </span>&lt;clave&gt;<span class="w"> </span>--modelo<span class="w"> </span>Qwen/Qwen3-8B<span class="w"> </span>--usuarios<span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="m">4</span><span class="w"> </span><span class="m">8</span>
+</code></pre></div>
+
+<h2 id="ejercicio-4-viabilidad-del-caso-de-negocio-laboratorio-de-produccion-15-min">Ejercicio 4. Viabilidad del caso de negocio (laboratorio de producción, 15 min)</h2>
 <p>Fichero: <code>s13_ej4_viabilidad.py</code></p>
 <ol>
 <li><code>beneficio_mensual</code>, <code>meses_recuperacion</code>, <code>roi_primer_anio</code> y <code>recomendacion</code>.</li>

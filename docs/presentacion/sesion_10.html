@@ -340,7 +340,7 @@
 </ul></div></section>
 <section class="especial seccion practica" id="laboratorio" data-menu="Laboratorio guiado" data-transition="fade"><div class="divisor"><span class="numero">Lab</span><h2>Laboratorio guiado</h2><ul class=puntos><li>Ejercicio 1. Tu propio servidor MCP (laboratorio, 35 min)</li><li>Ejercicio 2. Cliente MCP y agente (laboratorio, 35 min)</li><li>Ejercicio 3. Flujo multiagente con LangGraph (Reto 1, 50 min)</li><li>Ejercicio 4. Matriz de decisión (Reto 2, 20 min)</li></ul></div></section>
 <section class="ejercicio"><header class="cabecera"><p class="antetitulo">Laboratorio guiado</p><h2>Cómo se trabaja</h2></header><div class="cuerpo"><p>Completa cada fichero sustituyendo los <code>raise NotImplementedError</code> por tu código. Comprueba tu trabajo con:</p><div class="codigo"><div class="barra-codigo"><span class="lenguaje">terminal</span><button class="copiar" type="button" title="Copiar el código">Copiar</button></div><pre><code>pytest<span class="w"> </span>sesion_10_multiagente_frameworks<span class="w"> </span>-v</code></pre></div><blockquote>
-<p>Las versiones de las bibliotecas están fijadas en <code>requirements.txt</code>. El SDK de MCP 2.x llama <code>MCPServer</code> a lo que en la versión 1 se llamaba <code>FastMCP</code>, y sus objetos usan nombres de atributos de estilo Python (<code>input_schema</code>, <code>is_error</code>). Si encuentras ejemplos en internet con la sintaxis antigua, adáptalos.</p>
+<p><code>requirements.txt</code> fija versiones <strong>mínimas</strong> (<code>&gt;=</code>), no exactas: las APIs de estos frameworks cambian rápido. El curso se probó con <code>mcp 2.3.0</code>, <code>langgraph 1.2.24</code>, <code>langchain-core 1.8.5</code> y <code>llama-index-core 0.14.26</code>. El SDK de MCP 2.x llama <code>MCPServer</code> a lo que en la versión 1 se llamaba <code>FastMCP</code>, y sus objetos usan nombres de atributos de estilo Python (<code>input_schema</code>, <code>is_error</code>). Si encuentras ejemplos en internet con la sintaxis antigua, adáptalos.</p>
 </blockquote></div></section>
 <section class="ejercicio" data-menu="Ejercicio 1. Tu propio servidor MCP (laboratorio, 35 min)"><header class="cabecera"><p class="antetitulo">Laboratorio guiado</p><h2>Ejercicio 1. Tu propio servidor MCP (laboratorio, 35 min)</h2></header><div class="cuerpo"><p>Fichero: <code>s10_ej1_servidor_mcp.py</code></p><ol>
 <li><code>listar_documentos()</code>.</li>
@@ -362,7 +362,7 @@
 <li><code>normalizar_pesos</code>, <code>puntuar</code>, <code>ranking</code> y <code>tabla</code>.</li>
 </ol><p>Ejecuta <code>ejemplos/02_llamaindex_rag.py</code> y compara con tu RAG de la sesión 5: mismas respuestas en muchas menos líneas, pero ¿sabes qué troceado y qué prompt ha usado?</p></div></section>
 <section class="especial seccion practica" id="practica" data-menu="Práctica de equipo" data-transition="fade"><div class="divisor"><span class="numero">Equipo</span><h2>Workflow multiagente y matriz de decisión tecnológica (Hito 3)</h2><ul class=puntos><li>Reto 1. Flujo multiagente con roles especializados (70 min)</li><li>Reto 2. Comparativa y matriz de decisión tecnológica (56 min)</li><li>Entrega del Hito 3</li><li>Criterios de evaluación (0 a 3 puntos cada uno)</li></ul></div></section>
-<section class="ejercicio"><header class="cabecera"><p class="antetitulo">Práctica 10. Workflow multiagente y matriz de decisión tecnológica (Hito 3)</p><h2>Entregables de hoy</h2></header><div class="cuerpo"><p>Entregables del equipo: <code>agente/flujo.py</code>, <code>mcp/servidor.py</code>, <code>docs/matriz_decision.md</code> y <code>docs/comparativa_frameworks.md</code>.</p></div></section>
+<section class="ejercicio"><header class="cabecera"><p class="antetitulo">Práctica 10. Workflow multiagente y matriz de decisión tecnológica (Hito 3)</p><h2>Entregables de hoy</h2></header><div class="cuerpo"><p>Entregables del equipo: <code>agente/flujo.py</code>, <code>mcp/servidor.py</code>, <code>docs/matriz_decision.md</code> y <code>docs/comparativa_frameworks.md</code>.</p><p>Plantillas: <code>docs/comparativa_frameworks.md</code> y <code>docs/matriz_decision.md</code> ya están en la plantilla del proyecto (y en <code>plantillas/</code>).</p></div></section>
 <section class="ejercicio" data-menu="Reto 1. Flujo multiagente con roles especializados (70 min)"><header class="cabecera"><p class="antetitulo">Práctica 10. Workflow multiagente y matriz de decisión tecnológica (Hito 3)</p><h2>Reto 1. Flujo multiagente con roles especializados (70 min) <span class="parte">1/2</span></h2></header><div class="cuerpo"><p>Diseñad e implementad con LangGraph un flujo con <strong>al menos tres roles</strong> para vuestro reto. Propuestas:</p><div class="tabla"><table>
 <thead>
 <tr>
@@ -385,7 +385,7 @@
 <tr>
 <td>R3 · PMO Copilot</td>
 <td>Extractor (acciones y riesgos del acta) → redactor de historias → revisor de la definición de preparado</td>
-<td><code>leer_acta</code> / ninguna / <code>problemas_preparacion</code></td>
+<td><code>leer_acta</code> / ninguna / <code>problemas_preparacion</code> (revisa una historia; <code>historias_no_preparadas</code> aplica la misma regla a todo el backlog)</td>
 </tr>
 </tbody>
 </table></div></div></section>
@@ -395,7 +395,7 @@
 <li>Cada rol solo tiene las herramientas que necesita.</li>
 <li>Las acciones con efectos pasan por confirmación humana.</li>
 <li>Probad el flujo con 3 casos del conjunto dorado y guardad las trazas o la salida.</li>
-</ol><p>Además, exponed las herramientas de vuestro reto en un <strong>servidor MCP</strong> (<code>mcp/servidor.py</code>) siguiendo el ejercicio 1, con las restricciones de seguridad de las herramientas.</p></div></section>
+</ol><p>Además, exponed las herramientas de vuestro reto en un <strong>servidor MCP</strong> (<code>mcp/servidor.py</code>) siguiendo el ejercicio 1, con las restricciones de seguridad de las herramientas. En esta práctica el servidor MCP es <strong>obligatorio</strong> y se puntúa (criterio «Servidor MCP»). En el proyecto final es <strong>opcional</strong>: usadlo como transporte del agente solo si vuestro ADR lo justifica; si no, se queda en el repositorio como evidencia de esta sesión.</p></div></section>
 <section class="ejercicio"><header class="cabecera"><p class="antetitulo">Práctica 10. Workflow multiagente y matriz de decisión tecnológica (Hito 3) · Reto 2. Comparativa y matriz de decisión tecnológica (56 min)</p><h2>1. Comparativa (36 min)</h2></header><div class="cuerpo"><p>Implementad <strong>la misma tarea acotada</strong> de vuestro reto de dos formas: con vuestro agente sin framework (sesiones 8 y 9) y con el flujo de LangGraph (o con LlamaIndex si vuestra tarea es sobre todo de recuperación). Comparad con 5 casos:</p><div class="tabla"><table>
 <thead>
 <tr>

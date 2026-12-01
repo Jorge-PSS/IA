@@ -33,7 +33,7 @@ Teoría: 2 h 24 min · práctica: 3 h 36 min (las pausas computan en el bloque p
 | --- | --- | --- |
 | Plantilla de prompt estructurado del asistente (versiones 1 y 2) | `prompts/sistema_v1.md` y `prompts/sistema_v2.md` del repositorio del equipo | Equipo |
 | Rúbrica de evaluación de respuestas | `docs/rubrica_respuestas.md` | Equipo |
-| Conjunto dorado v0 (15 casos) y comparación de versiones | `evals/golden_set.jsonl` y `docs/evaluacion_prompts.md` | Equipo |
+| Conjunto dorado v0 (16 casos) y comparación de versiones | `evals/golden_set.jsonl` y `docs/evaluacion_prompts.md` | Equipo |
 | Ejercicios 1 a 5 con los tests en verde | `sesion_04_alucinaciones_prompting/ejercicios/` | Cada persona |
 
 ---
@@ -175,7 +175,7 @@ Mejorar un prompt «a ojo» probando dos o tres preguntas es la forma más habit
 4. **Comparar versiones** del prompt con el mismo conjunto y quedarse con la mejor.
 5. **Repetir** cada vez que cambies el prompt, el modelo o los datos: es una prueba de regresión.
 
-Hoy empiezas el conjunto dorado de tu reto con 15 casos. Llegará a 30 o más antes del proyecto final, y es la pieza que más pesa en la evaluación del proyecto.
+Hoy empiezas el conjunto dorado de tu reto con 16 casos (11 de partida y 5 vuestros). Llegará a 30 o más antes del proyecto final, y es la pieza que más pesa en la evaluación del proyecto.
 
 ---
 

@@ -7,6 +7,7 @@ Ejecuta desde la raíz:
 """
 
 import sys
+import unicodedata
 from collections import Counter
 from pathlib import Path
 
@@ -73,12 +74,19 @@ def por_ml(texto: str) -> str:
 
 
 # 3. LLM sin ejemplos (zero-shot)
+def sin_tildes(texto: str) -> str:
+    return "".join(c for c in unicodedata.normalize("NFD", texto) if unicodedata.category(c) != "Mn")
+
+
 def por_llm(texto: str) -> str:
     respuesta = llm.chat(
-        f"Clasifica esta incidencia en una sola palabra: transporte, almacén o sistemas.\nIncidencia: {texto}",
+        "Clasifica esta incidencia de una empresa logística en una de estas categorías: transporte, almacén o sistemas.\n"
+        f"Responde solo con la categoría, en minúsculas y sin nada más.\nIncidencia: {texto}",
         temperatura=0,
-    ).lower()
-    return next((c for c in CATEGORIAS if c in respuesta), respuesta)
+    )
+    # El modelo no siempre respeta el formato (a veces escribe «almacen» o añade texto): normalizamos antes de comparar.
+    respuesta = sin_tildes(respuesta.lower())
+    return next((c for c in CATEGORIAS if sin_tildes(c) in respuesta), respuesta.strip()[:10])
 
 
 if __name__ == "__main__":

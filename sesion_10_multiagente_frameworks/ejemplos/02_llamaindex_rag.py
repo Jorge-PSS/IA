@@ -17,6 +17,8 @@ from comun.documentos import CARPETA_DOCUMENTOS  # noqa: E402
 
 Settings.llm = OpenAILike(model=llm.MODELO_CHAT, api_base=llm.URL_BASE, api_key=llm.CLAVE_API,
                           is_chat_model=True, context_window=8192, temperature=0)
+# model_name (no model) es a propósito: OpenAIEmbedding solo acepta nombres de modelos de OpenAI en
+# «model», pero con model_name envía el nombre que le des (embeddinggemma) al servidor compatible.
 Settings.embed_model = OpenAIEmbedding(model_name=llm.MODELO_EMBEDDINGS, api_base=llm.URL_BASE, api_key=llm.CLAVE_API)
 
 documentos = SimpleDirectoryReader(str(CARPETA_DOCUMENTOS)).load_data()

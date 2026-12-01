@@ -34,7 +34,7 @@ asistente-<reto>/
 ├── agente/                      Lógica del asistente, flujo y guardarraíles
 ├── rag/                         Ingesta incremental y búsqueda
 ├── herramientas/                Herramientas con contrato
-├── mcp/                         Servidor MCP (opcional)
+├── mcp/                         Servidor MCP: entregado en la práctica 10; en el proyecto, opcional
 ├── documental/                  Pipeline documental (si aplica)
 ├── evals/
 │   ├── golden_set.jsonl         30 o más casos de los cinco tipos
@@ -51,6 +51,8 @@ asistente-<reto>/
     ├── adr/                     Decisiones de arquitectura
     └── presentacion.md
 ```
+
+El servidor MCP de `mcp/` se exige y se puntúa en la práctica de la sesión 10, no en el proyecto: la rúbrica no tiene un criterio para MCP. Si lo usáis para conectar el agente con sus herramientas, cuenta en «Herramientas y acciones» y en «Arquitectura y decisiones» como cualquier otra decisión justificada en un ADR.
 
 ## Calendario
 

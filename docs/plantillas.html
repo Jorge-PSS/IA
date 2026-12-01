@@ -361,8 +361,23 @@ pre.mermaid { background: var(--panel); text-align: center; }
 <li><a href="#consecuencias">Consecuencias</a></li>
 </ul>
 </li>
+<li><a href="#backlog-del-asistente">Backlog del asistente ·</a><ul>
+<li><a href="#1-historias">1. Historias</a></li>
+<li><a href="#2-backlog-priorizado">2. Backlog priorizado</a></li>
+<li><a href="#3-plan-de-sprints-hasta-el-demo-day">3. Plan de sprints hasta el Demo Day</a></li>
+<li><a href="#4-fuera-de-alcance-wont">4. Fuera de alcance (Won't)</a></li>
+</ul>
+</li>
 <li><a href="#canvas-del-caso-de-uso">Canvas del caso de uso ·</a><ul>
 <li><a href="#supuestos-mas-fragiles">Supuestos más frágiles</a></li>
+</ul>
+</li>
+<li><a href="#comparativa-de-frameworks">Comparativa de frameworks ·</a><ul>
+<li><a href="#1-tarea-comparada">1. Tarea comparada</a></li>
+<li><a href="#2-resultados">2. Resultados</a></li>
+<li><a href="#3-detalle-por-caso">3. Detalle por caso</a></li>
+<li><a href="#4-un-fallo-depurado-en-cada-version">4. Un fallo depurado en cada versión</a></li>
+<li><a href="#5-conclusion">5. Conclusión</a></li>
 </ul>
 </li>
 <li><a href="#contrato-de-herramientas">Contrato de herramientas ·</a><ul>
@@ -398,11 +413,29 @@ pre.mermaid { background: var(--panel); text-align: center; }
 </li>
 <li><a href="#informe-de-evaluacion-final">Informe de evaluación final ·</a><ul>
 <li><a href="#1-configuracion-evaluada">1. Configuración evaluada</a></li>
-<li><a href="#2-resultados">2. Resultados</a></li>
+<li><a href="#2-resultados_1">2. Resultados</a></li>
 <li><a href="#3-por-tipo-de-caso">3. Por tipo de caso</a></li>
 <li><a href="#4-analisis-de-errores">4. Análisis de errores</a></li>
 <li><a href="#5-cambios-desde-la-linea-base-y-su-efecto">5. Cambios desde la línea base y su efecto</a></li>
 <li><a href="#6-conclusion">6. Conclusión</a></li>
+</ul>
+</li>
+<li><a href="#informe-de-validacion-y-trazabilidad">Informe de validación y trazabilidad ·</a><ul>
+<li><a href="#1-configuracion">1. Configuración</a></li>
+<li><a href="#2-comprobaciones-deterministas-4-o-mas">2. Comprobaciones deterministas (4 o más)</a></li>
+<li><a href="#3-rubrica-del-juez">3. Rúbrica del juez</a></li>
+<li><a href="#4-calibracion-juez-frente-a-personas">4. Calibración: juez frente a personas</a></li>
+<li><a href="#5-errores-encontrados-y-capa-que-los-detecto">5. Errores encontrados y capa que los detectó</a></li>
+<li><a href="#6-trazabilidad">6. Trazabilidad</a></li>
+<li><a href="#7-politica-de-revision-humana">7. Política de revisión humana</a></li>
+</ul>
+</li>
+<li><a href="#matriz-de-decision-tecnologica">Matriz de decisión tecnológica ·</a><ul>
+<li><a href="#1-opciones">1. Opciones</a></li>
+<li><a href="#2-pesos-y-su-justificacion">2. Pesos y su justificación</a></li>
+<li><a href="#3-puntuaciones-1-a-5-y-evidencia">3. Puntuaciones (1 a 5) y evidencia</a></li>
+<li><a href="#4-matriz-ponderada">4. Matriz ponderada</a></li>
+<li><a href="#5-decision">5. Decisión</a></li>
 </ul>
 </li>
 <li><a href="#matriz-de-riesgos">Matriz de riesgos ·</a></li>
@@ -417,6 +450,14 @@ pre.mermaid { background: var(--panel); text-align: center; }
 <li><a href="#presentacion-del-demo-day">Presentación del Demo Day ·</a><ul>
 <li><a href="#plan-b">Plan B</a></li>
 <li><a href="#preguntas-previsibles-y-respuesta-preparada">Preguntas previsibles y respuesta preparada</a></li>
+</ul>
+</li>
+<li><a href="#proceso-as-is-to-be">Proceso AS-IS / TO-BE ·</a><ul>
+<li><a href="#1-proceso">1. Proceso</a></li>
+<li><a href="#2-as-is">2. AS-IS</a></li>
+<li><a href="#3-to-be-con-el-asistente">3. TO-BE con el asistente</a></li>
+<li><a href="#4-comparacion">4. Comparación</a></li>
+<li><a href="#5-supuestos">5. Supuestos</a></li>
 </ul>
 </li>
 <li><a href="#propuesta-tecnica">Propuesta técnica ·</a><ul>
@@ -487,6 +528,84 @@ pre.mermaid { background: var(--panel); text-align: center; }
 <li>Qué nos haría revisar esta decisión: &lt;...&gt;</li>
 </ul>
 <p><em>Fichero: <code>plantillas/adr.md</code></em></p>
+<h2 id="backlog-del-asistente">Backlog del asistente · <reto></h2>
+<blockquote>
+<p>Sesión 11. Entre 10 y 12 historias priorizadas con el ejercicio 4 (<code>priorizar</code>, <code>planificar_sprints</code>). Las historias de evaluación y de seguridad son <em>Must</em>.</p>
+</blockquote>
+<h3 id="1-historias">1. Historias</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Id</th>
+<th>Historia (como… quiero… para…)</th>
+<th>Criterios de aceptación</th>
+<th>MoSCoW</th>
+<th>Valor (1-10)</th>
+<th>Esfuerzo (puntos)</th>
+<th>Tipo (funcional / evaluación / seguridad)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="2-backlog-priorizado">2. Backlog priorizado</h3>
+<p><Pegad aquí la salida de <code>a_markdown(historias)</code>.></p>
+<h3 id="3-plan-de-sprints-hasta-el-demo-day">3. Plan de sprints hasta el Demo Day</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Sprint</th>
+<th>Sesión</th>
+<th>Capacidad (puntos)</th>
+<th>Historias</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>12</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td>13</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td>14 (hasta las 10:45)</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="4-fuera-de-alcance-wont">4. Fuera de alcance (<em>Won't</em>)</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Id</th>
+<th>Motivo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Fichero: <code>plantillas/backlog_asistente.md</code></em></p>
 <h2 id="canvas-del-caso-de-uso">Canvas del caso de uso · <reto></h2>
 <blockquote>
 <p>Sesión 13. Todo con datos de Atlántica: nada de «mejora la productividad» sin un número.</p>
@@ -547,6 +666,102 @@ pre.mermaid { background: var(--panel); text-align: center; }
 <li>&lt;...&gt;</li>
 </ol>
 <p><em>Fichero: <code>plantillas/canvas_caso_uso.md</code></em></p>
+<h2 id="comparativa-de-frameworks">Comparativa de frameworks · <reto></h2>
+<blockquote>
+<p>Sesión 10. La misma tarea acotada implementada sin framework y con LangGraph (o LlamaIndex), medida con los mismos 5 casos del conjunto dorado.</p>
+</blockquote>
+<h3 id="1-tarea-comparada">1. Tarea comparada</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tarea acotada</td>
+<td></td>
+</tr>
+<tr>
+<td>Casos usados (ids del conjunto dorado)</td>
+<td></td>
+</tr>
+<tr>
+<td>Modelo de chat y parámetros</td>
+<td></td>
+</tr>
+<tr>
+<td>Implementación sin framework (fichero)</td>
+<td></td>
+</tr>
+<tr>
+<td>Implementación con framework (fichero)</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="2-resultados">2. Resultados</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Criterio</th>
+<th>Sin framework</th>
+<th>LangGraph / LlamaIndex</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Casos correctos (de 5)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Latencia media (s)</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Llamadas al modelo por caso</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Líneas de código</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Facilidad para depurar un fallo (1-5)</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="3-detalle-por-caso">3. Detalle por caso</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Caso</th>
+<th>Sin framework (resultado)</th>
+<th>Con framework (resultado)</th>
+<th>Observaciones</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="4-un-fallo-depurado-en-cada-version">4. Un fallo depurado en cada versión</h3>
+<p><Qué falló, cómo lo encontrasteis (traza, logs, depurador) y cuánto costó.></p>
+<h3 id="5-conclusion">5. Conclusión</h3>
+<p><Qué aporta el framework a vuestro reto y qué cuesta. Enlazad la matriz de decisión y el ADR.></p>
+<p><em>Fichero: <code>plantillas/comparativa_frameworks.md</code></em></p>
 <h2 id="contrato-de-herramientas">Contrato de herramientas · <reto></h2>
 <blockquote>
 <p>Sesión 9. Una ficha por herramienta. La descripción y los argumentos son <strong>lo que ve el modelo</strong>: escribidlos para él.</p>
@@ -1060,7 +1275,7 @@ pre.mermaid { background: var(--panel); text-align: center; }
 </tr>
 </tbody>
 </table></div>
-<h3 id="2-resultados">2. Resultados</h3>
+<h3 id="2-resultados_1">2. Resultados</h3>
 <div class="tabla"><table>
 <thead>
 <tr>
@@ -1176,6 +1391,271 @@ pre.mermaid { background: var(--panel); text-align: center; }
 <h3 id="6-conclusion">6. Conclusión</h3>
 <p>&lt;¿Está listo para un piloto? ¿Con qué condiciones?&gt;</p>
 <p><em>Fichero: <code>plantillas/informe_evaluacion.md</code></em></p>
+<h2 id="informe-de-validacion-y-trazabilidad">Informe de validación y trazabilidad · <reto></h2>
+<blockquote>
+<p>Sesión 12. Validación en tres capas de los documentos que genera el pipeline de <code>documental/</code>: comprobaciones deterministas, juez LLM con rúbrica y revisión humana.</p>
+</blockquote>
+<h3 id="1-configuracion">1. Configuración</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Documento generado</td>
+<td></td>
+</tr>
+<tr>
+<td>Normativa que fija su estructura</td>
+<td></td>
+</tr>
+<tr>
+<td>Modelo de redacción y huella del prompt</td>
+<td></td>
+</tr>
+<tr>
+<td>Modelo del juez y huella de la rúbrica</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="2-comprobaciones-deterministas-4-o-mas">2. Comprobaciones deterministas (4 o más)</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Comprobación</th>
+<th>Qué verifica</th>
+<th>Doc 1</th>
+<th>Doc 2</th>
+<th>Doc 3</th>
+<th>Doc 4</th>
+<th>Doc 5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="3-rubrica-del-juez">3. Rúbrica del juez</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Criterio</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="4-calibracion-juez-frente-a-personas">4. Calibración: juez frente a personas</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Documento</th>
+<th>Nota del juez</th>
+<th>Nota del equipo</th>
+<th>Diferencia</th>
+<th>En qué discrepan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="5-errores-encontrados-y-capa-que-los-detecto">5. Errores encontrados y capa que los detectó</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Documento</th>
+<th>Error</th>
+<th>Capa (determinista / juez / humana / ninguna)</th>
+<th>Corrección</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="6-trazabilidad">6. Trazabilidad</h3>
+<p><Cómo se registra la fuente de cada dato (fichero, sección, herramienta) y cómo se comprueba automáticamente que aparece en ella.></p>
+<h3 id="7-politica-de-revision-humana">7. Política de revisión humana</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Qué</th>
+<th>Cuándo se revisa</th>
+<th>Quién</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><Siempre></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><En muestra (%)></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Fichero: <code>plantillas/informe_validacion.md</code></em></p>
+<h2 id="matriz-de-decision-tecnologica">Matriz de decisión tecnológica · <reto></h2>
+<blockquote>
+<p>Sesión 10. Matriz ponderada generada con el ejercicio 4 (<code>tabla</code>). Los pesos se justifican por las necesidades del cliente, no por preferencia del equipo.</p>
+</blockquote>
+<h3 id="1-opciones">1. Opciones</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Opción</th>
+<th>Descripción breve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sin framework</td>
+<td>Agente propio de las sesiones 8 y 9</td>
+</tr>
+<tr>
+<td>LangGraph</td>
+<td></td>
+</tr>
+<tr>
+<td>LlamaIndex</td>
+<td></td>
+</tr>
+<tr>
+<td><Combinación, opcional></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="2-pesos-y-su-justificacion">2. Pesos y su justificación</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Criterio</th>
+<th>Peso</th>
+<th>Por qué pesa esto en Atlántica</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>simplicidad</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>control</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>depuracion</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>rag</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>multiagente</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>ecosistema</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>estabilidad</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="3-puntuaciones-1-a-5-y-evidencia">3. Puntuaciones (1 a 5) y evidencia</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Criterio</th>
+<th>Sin framework</th>
+<th>LangGraph</th>
+<th>LlamaIndex</th>
+<th>Evidencia (comparativa, documentación, prueba)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="4-matriz-ponderada">4. Matriz ponderada</h3>
+<p><Pegad aquí la salida de <code>tabla(opciones, pesos)</code> y el <code>ranking</code>.></p>
+<h3 id="5-decision">5. Decisión</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Opción elegida</td>
+<td></td>
+</tr>
+<tr>
+<td>ADR</td>
+<td><code>docs/adr/ADR-00N.md</code></td>
+</tr>
+<tr>
+<td>Qué haría cambiar la decisión</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Fichero: <code>plantillas/matriz_decision.md</code></em></p>
 <h2 id="matriz-de-riesgos">Matriz de riesgos · <reto></h2>
 <blockquote>
 <p>Sesión 2 (se actualiza en las sesiones 8, 13 y 14). Probabilidad e impacto de 1 a 5; exposición = probabilidad × impacto. Con 15 o más se escala (metodología de Atlántica).</p>
@@ -1482,6 +1962,110 @@ pre.mermaid { background: var(--panel); text-align: center; }
 </tbody>
 </table></div>
 <p><em>Fichero: <code>plantillas/presentacion.md</code></em></p>
+<h2 id="proceso-as-is-to-be">Proceso AS-IS / TO-BE · <reto></h2>
+<blockquote>
+<p>Sesión 11. Proceso modelado con <code>Proceso</code> y <code>Paso</code> del ejercicio 1. El TO-BE no debe tener avisos (<code>avisos(to_be) == []</code>).</p>
+</blockquote>
+<h3 id="1-proceso">1. Proceso</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Elemento</th>
+<th>Valor</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Proceso</td>
+<td></td>
+</tr>
+<tr>
+<td>Desde / hasta</td>
+<td></td>
+</tr>
+<tr>
+<td>Quién lo hace hoy</td>
+<td></td>
+</tr>
+<tr>
+<td>Fuentes de los tiempos (documentos, experiencia)</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="2-as-is">2. AS-IS</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Paso</th>
+<th>Responsable</th>
+<th>Tipo (manual / automatico / ia / control_humano)</th>
+<th>Minutos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<pre class="mermaid">&lt;salida de a_mermaid(as_is)&gt;</pre>
+
+<h3 id="3-to-be-con-el-asistente">3. TO-BE con el asistente</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Paso</th>
+<th>Responsable</th>
+<th>Tipo (manual / automatico / ia / control_humano)</th>
+<th>Minutos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<pre class="mermaid">&lt;salida de a_mermaid(to_be)&gt;</pre>
+
+<p>Avisos del TO-BE: <resultado de avisos(to_be); debe ser una lista vacía></p>
+<h3 id="4-comparacion">4. Comparación</h3>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Antes (min)</th>
+<th>Después (min)</th>
+<th>Ahorro (min)</th>
+<th>Ahorro (%)</th>
+<th>Pasos de IA</th>
+<th>Controles humanos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="5-supuestos">5. Supuestos</h3>
+<ol>
+<li><Tiempo de revisión humana: de dónde sale></li>
+<li>&lt;...&gt;</li>
+<li>&lt;...&gt;</li>
+</ol>
+<p><em>Fichero: <code>plantillas/proceso_as_is_to_be.md</code></em></p>
 <h2 id="propuesta-tecnica">Propuesta técnica · <reto></h2>
 <blockquote>
 <p>Sesión 13. Documento que entregaríais al cliente para aprobar el paso a piloto.</p>

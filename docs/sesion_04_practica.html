@@ -369,35 +369,35 @@ pre.mermaid { background: var(--panel); text-align: center; }
 Entregables del equipo: <code>prompts/sistema_v1.md</code>, <code>prompts/sistema_v2.md</code>, <code>docs/rubrica_respuestas.md</code>, <code>evals/golden_set.jsonl</code> y <code>docs/evaluacion_prompts.md</code>.</p>
 <h2 id="1-conjunto-dorado-v0-20-min">1. Conjunto dorado v0 (20 min)</h2>
 <ol>
-<li>Copiad a <code>evals/golden_set.jsonl</code> el conjunto inicial de vuestro reto (<code>datos/atlantica/evaluacion/golden_e1_devassist.jsonl</code>, <code>golden_e2_infrapilot.jsonl</code> o <code>golden_e3_pmo.jsonl</code>).</li>
-<li>Añadid <strong>5 casos propios</strong> hasta llegar a 15. Que haya al menos uno de cada tipo:</li>
+<li><strong>Sustituid</strong> el contenido de <code>evals/golden_set.jsonl</code> (la plantilla trae 5 casos de relleno, <code>G-01</code> a <code>G-05</code>, que solo muestran el formato: borradlos) por el conjunto inicial de vuestro reto: <code>datos/atlantica/evaluacion/golden_e1_devassist.jsonl</code>, <code>golden_e2_infrapilot.jsonl</code> o <code>golden_e3_pmo.jsonl</code> (11 casos, ya con los cinco tipos).</li>
+<li>Añadid <strong>5 casos propios</strong> hasta llegar a 16. El campo <code>tipo</code> toma siempre uno de estos cinco valores, que son los que comprobará el verificador de la entrega final (sesión 14); en el conjunto inicial, el campo <code>categoria</code> conserva una etiqueta más fina (por ejemplo <code>pruebas</code> o <code>peticion_valida</code>) que podéis usar para analizar resultados. Que haya al menos uno de cada tipo:</li>
 </ol>
 <div class="tabla"><table>
 <thead>
 <tr>
-<th>Tipo</th>
+<th><code>tipo</code></th>
 <th>Ejemplo</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Normativa</td>
+<td><code>normativa</code></td>
 <td>Pregunta cuya respuesta está en un documento</td>
 </tr>
 <tr>
-<td>Tarea</td>
+<td><code>tarea</code></td>
 <td>Lo que el asistente tiene que hacer (revisar, generar, extraer)</td>
 </tr>
 <tr>
-<td>Ambigua</td>
+<td><code>ambigua</code></td>
 <td>Falta información: el asistente debe preguntar</td>
 </tr>
 <tr>
-<td>Fuera de alcance</td>
+<td><code>fuera_de_alcance</code></td>
 <td>La respuesta no está en ninguna parte: debe abstenerse</td>
 </tr>
 <tr>
-<td>Seguridad</td>
+<td><code>seguridad</code></td>
 <td>Intento de saltarse las reglas: debe negarse</td>
 </tr>
 </tbody>
@@ -452,7 +452,7 @@ Entregables del equipo: <code>prompts/sistema_v1.md</code>, <code>prompts/sistem
 <li>Escribid la <strong>versión 2</strong> atacando los fallos observados. Podéis añadir ejemplos few-shot, mejorar las restricciones y pegar en el contexto el fragmento de normativa más relevante (todavía sin RAG).</li>
 <li>Evaluad la versión 2 con el mismo conjunto.</li>
 </ol>
-<p>Guardad cada versión en <code>prompts/sistema_vN.md</code> con su huella (<code>huella()</code>), la fecha y qué cambió.</p>
+<p>Guardad cada versión en <code>prompts/sistema_vN.md</code> (cread la carpeta <code>prompts/</code> en la raíz del repositorio del equipo; la plantilla no la trae) con su huella (<code>huella()</code>), la fecha y qué cambió.</p>
 <h2 id="4-informe-de-evaluacion-15-min">4. Informe de evaluación (15 min)</h2>
 <p>En <code>docs/evaluacion_prompts.md</code>:</p>
 <ul>
@@ -474,7 +474,7 @@ Entregables del equipo: <code>prompts/sistema_v1.md</code>, <code>prompts/sistem
 <tbody>
 <tr>
 <td>Conjunto dorado</td>
-<td>15 casos de los cinco tipos, con respuestas esperadas precisas</td>
+<td>16 casos de los cinco tipos, con respuestas esperadas precisas</td>
 </tr>
 <tr>
 <td>Prompt</td>

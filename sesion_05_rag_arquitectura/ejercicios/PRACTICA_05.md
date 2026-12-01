@@ -45,7 +45,7 @@ Adaptad vuestro `s05_ej2_rag_minimo.py` a las fuentes de vuestro reto y probadlo
 
 ### 1. Tres ADR (36 min)
 
-Escribid tres ADR en `docs/adr/` con el formato del apartado 5.5. Temas obligatorios:
+Escribid tres ADR en `docs/adr/` con el formato del apartado 5.5: copiad la plantilla `docs/adr/0000-plantilla.md` como `ADR-001.md`, `ADR-002.md` y `ADR-003.md` (la plantilla se queda en la carpeta como referencia). Temas obligatorios:
 
 1. **Estrategia de troceado** (con los datos del ejercicio 1).
 2. **Qué fuentes van por RAG, cuáles en contexto fijo y cuáles por herramienta.**

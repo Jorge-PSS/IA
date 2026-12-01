@@ -17,7 +17,7 @@ Fichero: `s03_ej1_tokens.py`
 1. `contar_tokens(texto, codificacion)` y `trozos(texto, codificacion)`: usa `tiktoken.get_encoding(...)`, `encode` y `decode`. La concatenación de los trozos debe reconstruir el texto original.
 2. `tokens_por_palabra(texto)`: tokens / palabras, con 2 decimales (0.0 si no hay palabras).
 3. `estimar_coste(...)`: coste con precios por millón de tokens, 4 decimales.
-4. `coste_mensual(...)`: peticiones al día × días × coste por petición, 2 decimales.
+4. `coste_mensual(...)`: peticiones al día × días × coste por petición, 2 decimales. Redondea solo al final: no reutilices el valor ya redondeado de `estimar_coste`.
 5. `comparar_textos(textos)`: una fila por texto con nombre, palabras, tokens y tokens por palabra.
 
 Experimento para el cuaderno: compara un párrafo de un documento de Atlántica con su traducción al inglés, un bloque de código y una tabla con números. Ejecuta también `ejemplos/02_tokens_del_modelo.py`: ¿coinciden los tokens de tiktoken con los de cada modelo?

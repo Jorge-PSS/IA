@@ -1,7 +1,28 @@
-openai>=1.40
-pydantic>=2
-python-dotenv
-numpy
-rank-bm25
-streamlit
-pytest
+# Dependencias del asistente del equipo (las mismas versiones mínimas que el repositorio del curso).
+# Reproducibilidad (criterio de la rúbrica): quien clone el repositorio debe poder instalar con
+#   pip install -r requirements.txt
+# y ejecutar app.py, evals/evaluar.py y pytest. Si añadís una biblioteca, añadidla aquí.
+# Al cerrar la v1.0 (sesión 14), fijad lo que tengáis instalado: pip freeze > requirements.lock.txt
+
+# Cliente LLM, configuración y validación
+openai>=1.50
+python-dotenv>=1.0
+httpx>=0.27
+pydantic>=2.7
+numpy>=1.26
+
+# RAG (sesiones 5 a 7)
+rank-bm25>=0.2.2
+chromadb>=1.0
+
+# Agente, flujo y MCP (sesión 10: agente/flujo.py y mcp/servidor.py)
+langgraph>=1.0
+langchain-core>=1.0
+langchain-openai>=1.0
+mcp>=2.0
+
+# Interfaz (sesión 11)
+streamlit>=1.38
+
+# Pruebas
+pytest>=8.0

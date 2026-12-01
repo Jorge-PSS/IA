@@ -12,7 +12,7 @@ Fichero: `s14_ej1_verificar_entrega.py`
 
 Un pequeño programa que revisa automáticamente si el repositorio de tu equipo cumple los requisitos de entrega. Es el tipo de comprobación que se pone en un pipeline de integración continua.
 
-1. `comprobar_documentos(raiz)`: los seis documentos existen y no están vacíos.
+1. `comprobar_documentos(raiz)`: los seis documentos existen, tienen contenido y no les queda ningún hueco de la plantilla (`<...>`, `<reto>`, `<Qué duele hoy...>`). Usa `PATRON_RELLENO` y quita antes el código con `CODIGO`.
 2. `comprobar_golden(raiz, minimo)`: 30 o más casos válidos y los cinco tipos.
 3. `contar_pruebas(raiz)`: cuenta funciones `test_*` con `ast`, sin ejecutarlas.
 4. `buscar_secretos(raiz)`: ni `.env` ni patrones de claves en el código.

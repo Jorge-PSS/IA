@@ -42,6 +42,32 @@ def test_documento_corto_o_ausente(tmp_path):
     assert filas["documento docs/plan_validacion.md"]["detalle"] == "no existe"
 
 
+def test_documento_con_huecos_de_plantilla(tmp_path):
+    crear_repositorio(tmp_path)
+    relleno = "Contenido del documento. " * 20
+    (tmp_path / "docs" / "canvas_caso_uso.md").write_text(
+        "# Canvas · <reto>\n\n| **Problema** | <Qué duele hoy, a quién y con qué frecuencia.> |\n1. <...>\n" + relleno,
+        encoding="utf-8")
+    (tmp_path / "docs" / "propuesta_tecnica.md").write_text(
+        "# Propuesta\n\nLínea 1<br>línea 2, <a href=\"x.md\">enlace</a>.\n\n```python\nx: list[str] = f(\"<a b>\")\n```\n"
+        "Uso `List<str>` en el código.\n" + relleno, encoding="utf-8")
+    filas = {f["comprobacion"]: f for f in ej1.comprobar_documentos(tmp_path)}
+    canvas = filas["documento docs/canvas_caso_uso.md"]
+    assert not canvas["ok"] and canvas["detalle"].endswith("; 3 huecos de plantilla sin rellenar")
+    assert filas["documento docs/propuesta_tecnica.md"]["ok"]
+
+
+def test_plantilla_real_sin_rellenar_no_pasa(tmp_path):
+    from pathlib import Path
+    plantillas = Path(__file__).resolve().parents[2] / "plantillas"
+    crear_repositorio(tmp_path)
+    for nombre in ("canvas_caso_uso.md", "propuesta_tecnica.md", "plan_validacion.md", "informe_evaluacion.md", "ficha_agente.md"):
+        (tmp_path / "docs" / nombre).write_text((plantillas / nombre).read_text(encoding="utf-8"), encoding="utf-8")
+    filas = {f["comprobacion"]: f for f in ej1.comprobar_documentos(tmp_path)}
+    assert not any(filas[f"documento docs/{n}"]["ok"] for n in ("canvas_caso_uso.md", "propuesta_tecnica.md",
+                                                               "plan_validacion.md", "informe_evaluacion.md", "ficha_agente.md"))
+
+
 def test_golden_insuficiente_y_tipos(tmp_path):
     crear_repositorio(tmp_path, casos=12, tipos=["normativa", "tarea"])
     r = ej1.comprobar_golden(tmp_path)

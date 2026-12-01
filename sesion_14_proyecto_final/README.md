@@ -51,7 +51,7 @@ El enunciado completo y la rúbrica del proyecto están en [`proyecto_final/READ
 | 11:05 | Demo Day | Tres equipos × (15 min de demo + 15 min de preguntas del comité) |
 | 12:35 | Evaluación entre pares | Cada persona valora a los otros dos equipos y a su propio equipo |
 | 12:51 | Prueba individual | 60 minutos |
-| 13:51 | Defensa individual | 3-4 minutos por persona: una pregunta sobre una decisión del proyecto |
+| 13:51 | Defensa individual | Por equipos (15 min cada uno): 3 minutos por persona con una pregunta sobre una decisión del proyecto |
 | 14:36 | Retrospectiva y cierre | Qué te llevas, qué harías distinto, próximos pasos |
 
 ## 14.2 Checklist final del MVP (antes de las 10:45)
@@ -98,7 +98,7 @@ Para prepararla: repasa las preguntas de repaso del cierre de cada sesión y las
 
 ## 14.6 Defensa individual
 
-El comité hace a cada persona una pregunta sobre una decisión del proyecto en la que haya participado («¿por qué elegisteis esa estrategia de troceado?», «¿qué hace vuestro agente si la herramienta falla?»). Se valora que la respuesta sea concreta, con datos, y que reconozca las alternativas.
+Se hace por equipos, en el orden del Demo Day: 15 minutos por equipo y **3 minutos por persona** (unos 2 para responder y 1 para una repregunta). El comité hace a cada persona una pregunta sobre una decisión del proyecto en la que haya participado («¿por qué elegisteis esa estrategia de troceado?», «¿qué hace vuestro agente si la herramienta falla?»). Se valora que la respuesta sea concreta, con datos, y que reconozca las alternativas.
 
 ## 14.7 Evaluación del curso
 

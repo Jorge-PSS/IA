@@ -33,7 +33,9 @@ def estimar_coste(tokens_entrada: int, tokens_salida: int, precio_entrada: float
 
 def coste_mensual(peticiones_dia: int, tokens_entrada: int, tokens_salida: int,
                   precio_entrada: float, precio_salida: float, dias: int = 22) -> float:
-    """Coste de un mes de uso (por defecto 22 días laborables), redondeado a 2 decimales."""
+    """Coste de un mes de uso (por defecto 22 días laborables), redondeado a 2 decimales.
+
+    Redondea solo el resultado final: usar el coste por petición ya redondeado a 4 decimales acumula error."""
     raise NotImplementedError("Completa este bloque")
 
 

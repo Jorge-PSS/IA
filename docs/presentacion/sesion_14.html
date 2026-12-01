@@ -152,7 +152,7 @@
 <tr>
 <td>13:51</td>
 <td>Defensa individual</td>
-<td>3-4 minutos por persona: una pregunta sobre una decisión del proyecto</td>
+<td>Por equipos (15 min cada uno): 3 minutos por persona con una pregunta sobre una decisión del proyecto</td>
 </tr>
 <tr>
 <td>14:36</td>
@@ -219,7 +219,7 @@
 <section class="especial seccion" id="u14-5" data-menu="14.5 Prueba individual" data-transition="fade"><div class="divisor"><span class="numero">14.5</span><h2>Prueba individual</h2></div></section>
 <section><header class="cabecera"><p class="antetitulo">14.5 Prueba individual</p><h2>Prueba individual</h2></header><div class="cuerpo"><p>60 minutos, sin conexión al modelo. Consta de preguntas de respuesta corta y de casos prácticos sobre todo el temario (fundamentos, prompting, RAG, agentes, aplicaciones, seguridad y evaluación). Cuenta un 20 % de la nota del curso junto con la defensa individual.</p><p>Para prepararla: repasa las preguntas de repaso del cierre de cada sesión y las tablas de «Errores frecuentes» de los apuntes.</p></div></section>
 <section class="especial seccion" id="u14-6" data-menu="14.6 Defensa individual" data-transition="fade"><div class="divisor"><span class="numero">14.6</span><h2>Defensa individual</h2></div></section>
-<section><header class="cabecera"><p class="antetitulo">14.6 Defensa individual</p><h2>Defensa individual</h2></header><div class="cuerpo"><p>El comité hace a cada persona una pregunta sobre una decisión del proyecto en la que haya participado («¿por qué elegisteis esa estrategia de troceado?», «¿qué hace vuestro agente si la herramienta falla?»). Se valora que la respuesta sea concreta, con datos, y que reconozca las alternativas.</p></div></section>
+<section><header class="cabecera"><p class="antetitulo">14.6 Defensa individual</p><h2>Defensa individual</h2></header><div class="cuerpo"><p>Se hace por equipos, en el orden del Demo Day: 15 minutos por equipo y <strong>3 minutos por persona</strong> (unos 2 para responder y 1 para una repregunta). El comité hace a cada persona una pregunta sobre una decisión del proyecto en la que haya participado («¿por qué elegisteis esa estrategia de troceado?», «¿qué hace vuestro agente si la herramienta falla?»). Se valora que la respuesta sea concreta, con datos, y que reconozca las alternativas.</p></div></section>
 <section class="especial seccion" id="u14-7" data-menu="14.7 Evaluación del curso" data-transition="fade"><div class="divisor"><span class="numero">14.7</span><h2>Evaluación del curso</h2></div></section>
 <section><header class="cabecera"><p class="antetitulo">14.7 Evaluación del curso</p><h2>Evaluación del curso</h2></header><div class="cuerpo"><div class="tabla"><table>
 <thead>
@@ -258,7 +258,7 @@
 <section class="especial seccion practica" id="laboratorio" data-menu="Laboratorio guiado" data-transition="fade"><div class="divisor"><span class="numero">Lab</span><h2>Laboratorio guiado</h2><ul class=puntos><li>Ejercicio 1. Verificador de la entrega (en la finalización, 20 min)</li></ul></div></section>
 <section class="ejercicio"><header class="cabecera"><p class="antetitulo">Laboratorio guiado</p><h2>Cómo se trabaja</h2></header><div class="cuerpo"><p>Completa el fichero sustituyendo los <code>raise NotImplementedError</code> por tu código. Comprueba tu trabajo con:</p><div class="codigo"><div class="barra-codigo"><span class="lenguaje">terminal</span><button class="copiar" type="button" title="Copiar el código">Copiar</button></div><pre><code>pytest<span class="w"> </span>sesion_14_proyecto_final<span class="w"> </span>-v</code></pre></div></div></section>
 <section class="ejercicio" data-menu="Ejercicio 1. Verificador de la entrega (en la finalización, 20 min)"><header class="cabecera"><p class="antetitulo">Laboratorio guiado</p><h2>Ejercicio 1. Verificador de la entrega (en la finalización, 20 min) <span class="parte">1/2</span></h2></header><div class="cuerpo"><p>Fichero: <code>s14_ej1_verificar_entrega.py</code></p><p>Un pequeño programa que revisa automáticamente si el repositorio de tu equipo cumple los requisitos de entrega. Es el tipo de comprobación que se pone en un pipeline de integración continua.</p><ol>
-<li><code>comprobar_documentos(raiz)</code>: los seis documentos existen y no están vacíos.</li>
+<li><code>comprobar_documentos(raiz)</code>: los seis documentos existen, tienen contenido y no les queda ningún hueco de la plantilla (<code>&lt;...&gt;</code>, <code>&lt;reto&gt;</code>, <code>&lt;Qué duele hoy...&gt;</code>). Usa <code>PATRON_RELLENO</code> y quita antes el código con <code>CODIGO</code>.</li>
 <li><code>comprobar_golden(raiz, minimo)</code>: 30 o más casos válidos y los cinco tipos.</li>
 <li><code>contar_pruebas(raiz)</code>: cuenta funciones <code>test_*</code> con <code>ast</code>, sin ejecutarlas.</li>
 <li><code>buscar_secretos(raiz)</code>: ni <code>.env</code> ni patrones de claves en el código.</li>

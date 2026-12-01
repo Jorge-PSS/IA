@@ -369,7 +369,7 @@ pre.mermaid { background: var(--panel); text-align: center; }
 </code></pre></div>
 
 <blockquote>
-<p>Las versiones de las bibliotecas están fijadas en <code>requirements.txt</code>. El SDK de MCP 2.x llama <code>MCPServer</code> a lo que en la versión 1 se llamaba <code>FastMCP</code>, y sus objetos usan nombres de atributos de estilo Python (<code>input_schema</code>, <code>is_error</code>). Si encuentras ejemplos en internet con la sintaxis antigua, adáptalos.</p>
+<p><code>requirements.txt</code> fija versiones <strong>mínimas</strong> (<code>&gt;=</code>), no exactas: las APIs de estos frameworks cambian rápido. El curso se probó con <code>mcp 2.3.0</code>, <code>langgraph 1.2.24</code>, <code>langchain-core 1.8.5</code> y <code>llama-index-core 0.14.26</code>. El SDK de MCP 2.x llama <code>MCPServer</code> a lo que en la versión 1 se llamaba <code>FastMCP</code>, y sus objetos usan nombres de atributos de estilo Python (<code>input_schema</code>, <code>is_error</code>). Si encuentras ejemplos en internet con la sintaxis antigua, adáptalos.</p>
 </blockquote>
 <h2 id="ejercicio-1-tu-propio-servidor-mcp-laboratorio-35-min">Ejercicio 1. Tu propio servidor MCP (laboratorio, 35 min)</h2>
 <p>Fichero: <code>s10_ej1_servidor_mcp.py</code></p>

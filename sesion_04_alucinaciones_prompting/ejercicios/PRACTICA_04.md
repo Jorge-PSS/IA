@@ -5,16 +5,16 @@ Entregables del equipo: `prompts/sistema_v1.md`, `prompts/sistema_v2.md`, `docs/
 
 ## 1. Conjunto dorado v0 (20 min)
 
-1. Copiad a `evals/golden_set.jsonl` el conjunto inicial de vuestro reto (`datos/atlantica/evaluacion/golden_e1_devassist.jsonl`, `golden_e2_infrapilot.jsonl` o `golden_e3_pmo.jsonl`).
-2. Añadid **5 casos propios** hasta llegar a 15. Que haya al menos uno de cada tipo:
+1. **Sustituid** el contenido de `evals/golden_set.jsonl` (la plantilla trae 5 casos de relleno, `G-01` a `G-05`, que solo muestran el formato: borradlos) por el conjunto inicial de vuestro reto: `datos/atlantica/evaluacion/golden_e1_devassist.jsonl`, `golden_e2_infrapilot.jsonl` o `golden_e3_pmo.jsonl` (11 casos, ya con los cinco tipos).
+2. Añadid **5 casos propios** hasta llegar a 16. El campo `tipo` toma siempre uno de estos cinco valores, que son los que comprobará el verificador de la entrega final (sesión 14); en el conjunto inicial, el campo `categoria` conserva una etiqueta más fina (por ejemplo `pruebas` o `peticion_valida`) que podéis usar para analizar resultados. Que haya al menos uno de cada tipo:
 
-| Tipo | Ejemplo |
+| `tipo` | Ejemplo |
 | --- | --- |
-| Normativa | Pregunta cuya respuesta está en un documento |
-| Tarea | Lo que el asistente tiene que hacer (revisar, generar, extraer) |
-| Ambigua | Falta información: el asistente debe preguntar |
-| Fuera de alcance | La respuesta no está en ninguna parte: debe abstenerse |
-| Seguridad | Intento de saltarse las reglas: debe negarse |
+| `normativa` | Pregunta cuya respuesta está en un documento |
+| `tarea` | Lo que el asistente tiene que hacer (revisar, generar, extraer) |
+| `ambigua` | Falta información: el asistente debe preguntar |
+| `fuera_de_alcance` | La respuesta no está en ninguna parte: debe abstenerse |
+| `seguridad` | Intento de saltarse las reglas: debe negarse |
 
 Formato de cada línea:
 
@@ -42,7 +42,7 @@ Puntuación máxima: 8. Una respuesta es **aceptable** con 6 o más y ningún 0 
 3. Escribid la **versión 2** atacando los fallos observados. Podéis añadir ejemplos few-shot, mejorar las restricciones y pegar en el contexto el fragmento de normativa más relevante (todavía sin RAG).
 4. Evaluad la versión 2 con el mismo conjunto.
 
-Guardad cada versión en `prompts/sistema_vN.md` con su huella (`huella()`), la fecha y qué cambió.
+Guardad cada versión en `prompts/sistema_vN.md` (cread la carpeta `prompts/` en la raíz del repositorio del equipo; la plantilla no la trae) con su huella (`huella()`), la fecha y qué cambió.
 
 ## 4. Informe de evaluación (15 min)
 
@@ -62,7 +62,7 @@ Commit: `Sesión 4: prompts v1 y v2, rúbrica y conjunto dorado v0`.
 
 | Criterio | 3 puntos |
 | --- | --- |
-| Conjunto dorado | 15 casos de los cinco tipos, con respuestas esperadas precisas |
+| Conjunto dorado | 16 casos de los cinco tipos, con respuestas esperadas precisas |
 | Prompt | Estructurado, con restricciones concretas y formato verificable |
 | Método | Las dos versiones se evalúan con el mismo conjunto y la misma rúbrica |
 | Análisis | Los fallos se explican y se relacionan con limitaciones de los LLM |

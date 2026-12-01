@@ -369,7 +369,7 @@ pre.mermaid { background: var(--panel); text-align: center; }
 <p>Fichero: <code>s14_ej1_verificar_entrega.py</code></p>
 <p>Un pequeño programa que revisa automáticamente si el repositorio de tu equipo cumple los requisitos de entrega. Es el tipo de comprobación que se pone en un pipeline de integración continua.</p>
 <ol>
-<li><code>comprobar_documentos(raiz)</code>: los seis documentos existen y no están vacíos.</li>
+<li><code>comprobar_documentos(raiz)</code>: los seis documentos existen, tienen contenido y no les queda ningún hueco de la plantilla (<code>&lt;...&gt;</code>, <code>&lt;reto&gt;</code>, <code>&lt;Qué duele hoy...&gt;</code>). Usa <code>PATRON_RELLENO</code> y quita antes el código con <code>CODIGO</code>.</li>
 <li><code>comprobar_golden(raiz, minimo)</code>: 30 o más casos válidos y los cinco tipos.</li>
 <li><code>contar_pruebas(raiz)</code>: cuenta funciones <code>test_*</code> con <code>ast</code>, sin ejecutarlas.</li>
 <li><code>buscar_secretos(raiz)</code>: ni <code>.env</code> ni patrones de claves en el código.</li>

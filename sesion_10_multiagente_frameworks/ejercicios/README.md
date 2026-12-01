@@ -6,7 +6,7 @@ Completa cada fichero sustituyendo los `raise NotImplementedError` por tu códig
 pytest sesion_10_multiagente_frameworks -v
 ```
 
-> Las versiones de las bibliotecas están fijadas en `requirements.txt`. El SDK de MCP 2.x llama `MCPServer` a lo que en la versión 1 se llamaba `FastMCP`, y sus objetos usan nombres de atributos de estilo Python (`input_schema`, `is_error`). Si encuentras ejemplos en internet con la sintaxis antigua, adáptalos.
+> `requirements.txt` fija versiones **mínimas** (`>=`), no exactas: las APIs de estos frameworks cambian rápido. El curso se probó con `mcp 2.3.0`, `langgraph 1.2.24`, `langchain-core 1.8.5` y `llama-index-core 0.14.26`. El SDK de MCP 2.x llama `MCPServer` a lo que en la versión 1 se llamaba `FastMCP`, y sus objetos usan nombres de atributos de estilo Python (`input_schema`, `is_error`). Si encuentras ejemplos en internet con la sintaxis antigua, adáptalos.
 
 ## Ejercicio 1. Tu propio servidor MCP (laboratorio, 35 min)
 

@@ -19,6 +19,12 @@ mensajes = [{"role": "user", "content": "¿Cuánto cuesta al mes una máquina m6
 print("1. USUARIO:", mensajes[0]["content"])
 
 r = llm.chat_completo(mensajes, herramientas=[HERRAMIENTA], temperatura=0).choices[0].message
+if not r.tool_calls:
+    # Con modelos pequeños ocurre: responden directamente (a veces inventando la cifra)
+    # en lugar de pedir la herramienta. Es un buen momento para comentarlo en clase.
+    print("2. MODELO responde SIN pedir la herramienta:", r.content)
+    print("   El modelo decide si llama o no. Repite la ejecución o prueba con otro modelo (CHAT_MODEL en .env).")
+    sys.exit(0)
 llamada = r.tool_calls[0]
 print("2. MODELO pide herramienta:", llamada.function.name, llamada.function.arguments)
 

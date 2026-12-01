@@ -6,7 +6,7 @@ Completa cada fichero sustituyendo los `raise NotImplementedError` por tu códig
 pytest sesion_11_automatizacion_asistentes -v
 ```
 
-## Ejercicio 1. Proceso AS-IS / TO-BE (laboratorio de M5, 35 min)
+## Ejercicio 1. Proceso AS-IS / TO-BE (laboratorio de M5, 25 min)
 
 Fichero: `s11_ej1_proceso.py`
 
@@ -43,7 +43,7 @@ streamlit run sesion_11_automatizacion_asistentes/ejercicios/s11_ej3_app.py
 
 Haz tres preguntas, una de ellas sin respuesta en la documentación, y pide «hablar con una persona». Pulsa «Nueva conversación».
 
-## Ejercicio 4. Priorizar el backlog del asistente (reto, 15 min)
+## Ejercicio 4. Priorizar el backlog del asistente (reto, 10 min)
 
 Fichero: `s11_ej4_backlog.py`
 

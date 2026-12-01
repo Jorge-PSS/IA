@@ -23,6 +23,11 @@ def url_nativa() -> str:
     return base[:-3] if base.endswith("/v1") else base
 
 
+def _cabeceras() -> dict[str, str]:
+    """Cabecera de autenticación: el proxy del servidor compartido exige la clave; Ollama en local la ignora."""
+    return {"Authorization": f"Bearer {llm.CLAVE_API}"}
+
+
 def chat_nativo(
     mensajes: list[dict[str, Any]] | str,
     modelo: str | None = None,
@@ -44,7 +49,7 @@ def chat_nativo(
     }
     if pensar is not None:
         cuerpo["think"] = pensar
-    respuesta = httpx.post(f"{url_nativa()}/api/chat", json=cuerpo, timeout=tiempo_maximo)
+    respuesta = httpx.post(f"{url_nativa()}/api/chat", json=cuerpo, headers=_cabeceras(), timeout=tiempo_maximo)
     respuesta.raise_for_status()
     return respuesta.json()
 
@@ -57,6 +62,6 @@ def tokens_por_segundo(respuesta: dict[str, Any]) -> float:
 
 def modelos_cargados() -> list[dict[str, Any]]:
     """Modelos cargados ahora en memoria (``/api/ps``): nombre, tamaño, contexto."""
-    respuesta = httpx.get(f"{url_nativa()}/api/ps", timeout=10)
+    respuesta = httpx.get(f"{url_nativa()}/api/ps", headers=_cabeceras(), timeout=10)
     respuesta.raise_for_status()
     return respuesta.json().get("models", [])

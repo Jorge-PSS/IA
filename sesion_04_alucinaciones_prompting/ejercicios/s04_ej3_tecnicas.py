@@ -21,7 +21,9 @@ EJEMPLOS = [
 
 
 def normalizar_categoria(texto: str) -> str | None:
-    """Primera categoría de ``CATEGORIAS`` que aparece en el texto (en minúsculas), o None."""
+    """Categoría de ``CATEGORIAS`` que aparece antes en el texto (la de menor posición, sin
+    distinguir mayúsculas), o None si no aparece ninguna. No es la primera de la lista: en
+    «transporte o sistemas» devuelve "transporte"."""
     raise NotImplementedError("Completa este bloque")
 
 

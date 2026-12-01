@@ -1113,9 +1113,32 @@ def presentacion_curso(ctx: Contexto) -> str:
 # ---------------------------------------------------------------------------------------- construcción
 
 
+def borrar_carpeta(carpeta: Path, intentos: int = 10) -> None:
+    """``rmtree`` robusto en Windows: quita el atributo de solo lectura (OneDrive lo pone en algunas carpetas)
+    y reintenta, porque OneDrive o el antivirus bloquean un instante las carpetas recién vaciadas."""
+    import os
+    import stat
+    import time
+
+    def quitar_solo_lectura(funcion, ruta, _error):
+        os.chmod(ruta, stat.S_IWRITE)
+        funcion(ruta)
+
+    for intento in range(intentos):
+        try:
+            shutil.rmtree(carpeta, onerror=quitar_solo_lectura)
+            return
+        except FileNotFoundError:
+            return
+        except PermissionError:
+            if intento == intentos - 1:
+                raise
+            time.sleep(0.5 * (intento + 1))
+
+
 def construir(ctx: Contexto) -> None:
     if ctx.docs.exists():
-        shutil.rmtree(ctx.docs)
+        borrar_carpeta(ctx.docs)
     (ctx.docs / "presentacion").mkdir(parents=True)
     shutil.copytree(PLANTILLA / "presentacion_recursos", ctx.docs / "presentacion" / "recursos")
 

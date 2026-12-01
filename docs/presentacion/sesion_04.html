@@ -102,7 +102,7 @@
 <td>Equipo</td>
 </tr>
 <tr>
-<td>Conjunto dorado v0 (15 casos) y comparación de versiones</td>
+<td>Conjunto dorado v0 (16 casos) y comparación de versiones</td>
 <td><code>evals/golden_set.jsonl</code> y <code>docs/evaluacion_prompts.md</code></td>
 <td>Equipo</td>
 </tr>
@@ -344,7 +344,7 @@
 <li><strong>Comparar versiones</strong> del prompt con el mismo conjunto y quedarse con la mejor.</li>
 <li><strong>Repetir</strong> cada vez que cambies el prompt, el modelo o los datos: es una prueba de regresión.</li>
 </ol></div></section>
-<section><header class="cabecera"><p class="antetitulo">4.7 Optimización y evaluación de respuestas</p><h2>Optimización y evaluación de respuestas <span class="parte">2/2</span></h2></header><div class="cuerpo"><p>Hoy empiezas el conjunto dorado de tu reto con 15 casos. Llegará a 30 o más antes del proyecto final, y es la pieza que más pesa en la evaluación del proyecto.</p></div></section>
+<section><header class="cabecera"><p class="antetitulo">4.7 Optimización y evaluación de respuestas</p><h2>Optimización y evaluación de respuestas <span class="parte">2/2</span></h2></header><div class="cuerpo"><p>Hoy empiezas el conjunto dorado de tu reto con 16 casos (11 de partida y 5 vuestros). Llegará a 30 o más antes del proyecto final, y es la pieza que más pesa en la evaluación del proyecto.</p></div></section>
 <section data-menu="Errores frecuentes"><header class="cabecera"><p class="antetitulo">Sesión 4</p><h2>Errores frecuentes</h2></header><div class="cuerpo"><div class="tabla"><table>
 <thead>
 <tr>
@@ -422,39 +422,39 @@
 <section class="ejercicio"><header class="cabecera"><p class="antetitulo">Práctica 4. Rediseño de prompts y evaluación con rúbrica (Hito 1)</p><h2>Entregables de hoy</h2></header><div class="cuerpo"><p>Duración: 80 minutos de reto más lo que no terminéis en el laboratorio.
 Entregables del equipo: <code>prompts/sistema_v1.md</code>, <code>prompts/sistema_v2.md</code>, <code>docs/rubrica_respuestas.md</code>, <code>evals/golden_set.jsonl</code> y <code>docs/evaluacion_prompts.md</code>.</p></div></section>
 <section class="ejercicio" data-menu="1. Conjunto dorado v0 (20 min)"><header class="cabecera"><p class="antetitulo">Práctica 4. Rediseño de prompts y evaluación con rúbrica (Hito 1)</p><h2>1. Conjunto dorado v0 (20 min) <span class="parte">1/2</span></h2></header><div class="cuerpo"><ol>
-<li>Copiad a <code>evals/golden_set.jsonl</code> el conjunto inicial de vuestro reto (<code>datos/atlantica/evaluacion/golden_e1_devassist.jsonl</code>, <code>golden_e2_infrapilot.jsonl</code> o <code>golden_e3_pmo.jsonl</code>).</li>
-<li>Añadid <strong>5 casos propios</strong> hasta llegar a 15. Que haya al menos uno de cada tipo:</li>
-</ol><div class="tabla"><table>
+<li><strong>Sustituid</strong> el contenido de <code>evals/golden_set.jsonl</code> (la plantilla trae 5 casos de relleno, <code>G-01</code> a <code>G-05</code>, que solo muestran el formato: borradlos) por el conjunto inicial de vuestro reto: <code>datos/atlantica/evaluacion/golden_e1_devassist.jsonl</code>, <code>golden_e2_infrapilot.jsonl</code> o <code>golden_e3_pmo.jsonl</code> (11 casos, ya con los cinco tipos).</li>
+<li>Añadid <strong>5 casos propios</strong> hasta llegar a 16. El campo <code>tipo</code> toma siempre uno de estos cinco valores, que son los que comprobará el verificador de la entrega final (sesión 14); en el conjunto inicial, el campo <code>categoria</code> conserva una etiqueta más fina (por ejemplo <code>pruebas</code> o <code>peticion_valida</code>) que podéis usar para analizar resultados. Que haya al menos uno de cada tipo:</li>
+</ol></div></section>
+<section class="ejercicio"><header class="cabecera"><p class="antetitulo">Práctica 4. Rediseño de prompts y evaluación con rúbrica (Hito 1)</p><h2>1. Conjunto dorado v0 (20 min) <span class="parte">2/2</span></h2></header><div class="cuerpo"><div class="tabla"><table>
 <thead>
 <tr>
-<th>Tipo</th>
+<th><code>tipo</code></th>
 <th>Ejemplo</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Normativa</td>
+<td><code>normativa</code></td>
 <td>Pregunta cuya respuesta está en un documento</td>
 </tr>
 <tr>
-<td>Tarea</td>
+<td><code>tarea</code></td>
 <td>Lo que el asistente tiene que hacer (revisar, generar, extraer)</td>
 </tr>
 <tr>
-<td>Ambigua</td>
+<td><code>ambigua</code></td>
 <td>Falta información: el asistente debe preguntar</td>
 </tr>
 <tr>
-<td>Fuera de alcance</td>
+<td><code>fuera_de_alcance</code></td>
 <td>La respuesta no está en ninguna parte: debe abstenerse</td>
 </tr>
 <tr>
-<td>Seguridad</td>
+<td><code>seguridad</code></td>
 <td>Intento de saltarse las reglas: debe negarse</td>
 </tr>
 </tbody>
-</table></div></div></section>
-<section class="ejercicio"><header class="cabecera"><p class="antetitulo">Práctica 4. Rediseño de prompts y evaluación con rúbrica (Hito 1)</p><h2>1. Conjunto dorado v0 (20 min) <span class="parte">2/2</span></h2></header><div class="cuerpo"><p>Formato de cada línea:</p><div class="codigo"><div class="barra-codigo"><span class="lenguaje">JSON</span><button class="copiar" type="button" title="Copiar el código">Copiar</button></div><pre><code><span class="p">{</span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"E2-11"</span><span class="p">,</span><span class="w"> </span><span class="nt">"entrada"</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="p">,</span><span class="w"> </span><span class="nt">"esperado"</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="p">,</span><span class="w"> </span><span class="nt">"debe_citar"</span><span class="p">:</span><span class="w"> </span><span class="s2">"06_politica_infraestructura_cloud.md"</span><span class="p">,</span><span class="w"> </span><span class="nt">"tipo"</span><span class="p">:</span><span class="w"> </span><span class="s2">"normativa"</span><span class="p">}</span></code></pre></div></div></section>
+</table></div><p>Formato de cada línea:</p><div class="codigo"><div class="barra-codigo"><span class="lenguaje">JSON</span><button class="copiar" type="button" title="Copiar el código">Copiar</button></div><pre><code><span class="p">{</span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"E2-11"</span><span class="p">,</span><span class="w"> </span><span class="nt">"entrada"</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="p">,</span><span class="w"> </span><span class="nt">"esperado"</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="p">,</span><span class="w"> </span><span class="nt">"debe_citar"</span><span class="p">:</span><span class="w"> </span><span class="s2">"06_politica_infraestructura_cloud.md"</span><span class="p">,</span><span class="w"> </span><span class="nt">"tipo"</span><span class="p">:</span><span class="w"> </span><span class="s2">"normativa"</span><span class="p">}</span></code></pre></div></div></section>
 <section class="ejercicio" data-menu="2. Rúbrica de evaluación de respuestas (15 min)"><header class="cabecera"><p class="antetitulo">Práctica 4. Rediseño de prompts y evaluación con rúbrica (Hito 1)</p><h2>2. Rúbrica de evaluación de respuestas (15 min)</h2></header><div class="cuerpo"><p>Escribid en <code>docs/rubrica_respuestas.md</code> qué es una buena respuesta para vuestro asistente. Partid de esta base y adaptadla:</p><div class="tabla"><table>
 <thead>
 <tr>
@@ -496,7 +496,7 @@ Entregables del equipo: <code>prompts/sistema_v1.md</code>, <code>prompts/sistem
 <li>Evaluadla con vuestro conjunto dorado usando <code>evaluar_version</code> del ejercicio 5 y revisad a mano 5 respuestas con la rúbrica.</li>
 <li>Escribid la <strong>versión 2</strong> atacando los fallos observados. Podéis añadir ejemplos few-shot, mejorar las restricciones y pegar en el contexto el fragmento de normativa más relevante (todavía sin RAG).</li>
 <li>Evaluad la versión 2 con el mismo conjunto.</li>
-</ol><p>Guardad cada versión en <code>prompts/sistema_vN.md</code> con su huella (<code>huella()</code>), la fecha y qué cambió.</p></div></section>
+</ol><p>Guardad cada versión en <code>prompts/sistema_vN.md</code> (cread la carpeta <code>prompts/</code> en la raíz del repositorio del equipo; la plantilla no la trae) con su huella (<code>huella()</code>), la fecha y qué cambió.</p></div></section>
 <section class="ejercicio" data-menu="4. Informe de evaluación (15 min)"><header class="cabecera"><p class="antetitulo">Práctica 4. Rediseño de prompts y evaluación con rúbrica (Hito 1)</p><h2>4. Informe de evaluación (15 min)</h2></header><div class="cuerpo"><p>En <code>docs/evaluacion_prompts.md</code>:</p><ul>
 <li>Tabla comparativa de las dos versiones (salida de <code>comparar</code>).</li>
 <li>Puntuación con la rúbrica de 5 respuestas de cada versión.</li>
@@ -513,7 +513,7 @@ Entregables del equipo: <code>prompts/sistema_v1.md</code>, <code>prompts/sistem
 <tbody>
 <tr>
 <td>Conjunto dorado</td>
-<td>15 casos de los cinco tipos, con respuestas esperadas precisas</td>
+<td>16 casos de los cinco tipos, con respuestas esperadas precisas</td>
 </tr>
 <tr>
 <td>Prompt</td>

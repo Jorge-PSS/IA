@@ -351,7 +351,7 @@ memoria_total ≈ (pesos + caché KV) × 1,1   (margen del motor)</code></pre></
 <li><code>contar_tokens(texto, codificacion)</code> y <code>trozos(texto, codificacion)</code>: usa <code>tiktoken.get_encoding(...)</code>, <code>encode</code> y <code>decode</code>. La concatenación de los trozos debe reconstruir el texto original.</li>
 <li><code>tokens_por_palabra(texto)</code>: tokens / palabras, con 2 decimales (0.0 si no hay palabras).</li>
 <li><code>estimar_coste(...)</code>: coste con precios por millón de tokens, 4 decimales.</li>
-<li><code>coste_mensual(...)</code>: peticiones al día × días × coste por petición, 2 decimales.</li>
+<li><code>coste_mensual(...)</code>: peticiones al día × días × coste por petición, 2 decimales. Redondea solo al final: no reutilices el valor ya redondeado de <code>estimar_coste</code>.</li>
 <li><code>comparar_textos(textos)</code>: una fila por texto con nombre, palabras, tokens y tokens por palabra.</li>
 </ol></div></section>
 <section class="ejercicio"><header class="cabecera"><p class="antetitulo">Laboratorio guiado</p><h2>Ejercicio 1. Tokens y coste (laboratorio, 35 min) <span class="parte">2/2</span></h2></header><div class="cuerpo"><p>Experimento para el cuaderno: compara un párrafo de un documento de Atlántica con su traducción al inglés, un bloque de código y una tabla con números. Ejecuta también <code>ejemplos/02_tokens_del_modelo.py</code>: ¿coinciden los tokens de tiktoken con los de cada modelo?</p></div></section>

@@ -46,7 +46,7 @@ Ejecutad el agente con **10 casos** de vuestro conjunto dorado (incluidos uno am
 
 1. `docs/especificacion_agente.md`.
 2. `agente/` con el prototipo y sus guardarraíles.
-3. `trazas/` con las 10 ejecuciones (o una muestra si ocupan mucho).
+3. `trazas/` con las 10 ejecuciones (o una muestra si ocupan mucho). La carpeta se versiona: comprobad con `git status` que los `.jsonl` aparecen antes del commit.
 4. `docs/registro_errores.md`.
 5. Commit: `Sesión 8: especificación, prototipo y registro de errores del agente`.
 

@@ -1,6 +1,7 @@
 """Tests de los ejercicios de la sesión 4."""
 
 import json
+from pathlib import Path
 
 import pytest
 from pydantic import ValidationError
@@ -11,6 +12,8 @@ import s04_ej3_tecnicas as ej3
 import s04_ej4_salida_estructurada as ej4
 import s04_ej5_evaluar_prompts as ej5
 from comun import llm
+
+RAIZ = Path(__file__).resolve().parents[2]
 
 
 # ---------------------------------------------------------------- Ejercicio 1
@@ -163,5 +166,5 @@ def test_ej5_evaluar_y_comparar():
 
 
 def test_ej5_cargar_golden_del_reto():
-    casos = ej5.cargar_golden("datos/atlantica/evaluacion/golden_e2_infrapilot.jsonl")
-    assert len(casos) == 10 and {"id", "entrada", "esperado"} <= set(casos[0])
+    casos = ej5.cargar_golden(RAIZ / "datos/atlantica/evaluacion/golden_e2_infrapilot.jsonl")
+    assert len(casos) == 11 and {"id", "entrada", "esperado"} <= set(casos[0])

@@ -2,6 +2,8 @@
 
 Entregables del equipo: `agente/flujo.py`, `mcp/servidor.py`, `docs/matriz_decision.md` y `docs/comparativa_frameworks.md`.
 
+Plantillas: `docs/comparativa_frameworks.md` y `docs/matriz_decision.md` ya están en la plantilla del proyecto (y en `plantillas/`).
+
 ## Reto 1. Flujo multiagente con roles especializados (70 min)
 
 Diseñad e implementad con LangGraph un flujo con **al menos tres roles** para vuestro reto. Propuestas:
@@ -10,7 +12,7 @@ Diseñad e implementad con LangGraph un flujo con **al menos tres roles** para v
 | --- | --- | --- |
 | R1 · DevAssist | Analista (lee código y guía) → generador de pruebas → verificador (ejecuta las pruebas y devuelve los fallos al generador) | `leer_fichero`, `comprobar_estilo` / ninguna / `ejecutar_pruebas` |
 | R2 · InfraPilot | Recopilador (completa la petición y pregunta lo que falta) → diseñador (propone recursos) → auditor de política (valida y devuelve incumplimientos) → preparador del cambio (con aprobación humana) | ninguna / `consultar_catalogo` / `validar_peticion`, `estimar_coste` / `registrar_solicitud_cambio` |
-| R3 · PMO Copilot | Extractor (acciones y riesgos del acta) → redactor de historias → revisor de la definición de preparado | `leer_acta` / ninguna / `problemas_preparacion` |
+| R3 · PMO Copilot | Extractor (acciones y riesgos del acta) → redactor de historias → revisor de la definición de preparado | `leer_acta` / ninguna / `problemas_preparacion` (revisa una historia; `historias_no_preparadas` aplica la misma regla a todo el backlog) |
 
 Requisitos:
 
@@ -20,7 +22,7 @@ Requisitos:
 4. Las acciones con efectos pasan por confirmación humana.
 5. Probad el flujo con 3 casos del conjunto dorado y guardad las trazas o la salida.
 
-Además, exponed las herramientas de vuestro reto en un **servidor MCP** (`mcp/servidor.py`) siguiendo el ejercicio 1, con las restricciones de seguridad de las herramientas.
+Además, exponed las herramientas de vuestro reto en un **servidor MCP** (`mcp/servidor.py`) siguiendo el ejercicio 1, con las restricciones de seguridad de las herramientas. En esta práctica el servidor MCP es **obligatorio** y se puntúa (criterio «Servidor MCP»). En el proyecto final es **opcional**: usadlo como transporte del agente solo si vuestro ADR lo justifica; si no, se queda en el repositorio como evidencia de esta sesión.
 
 ## Reto 2. Comparativa y matriz de decisión tecnológica (56 min)
 

@@ -16,6 +16,11 @@ DOCUMENTOS = ["README.md", "docs/ficha_agente.md", "docs/canvas_caso_uso.md", "d
 TIPOS_GOLDEN = {"normativa", "tarea", "ambigua", "fuera_de_alcance", "seguridad"}
 PATRONES_SECRETOS = [r"sk-[A-Za-z0-9]{20,}", r"(?i)(password|contraseña|api_key|secret)\s*=\s*['\"][^'\"]{6,}['\"]",
                      r"-----BEGIN (RSA |EC )?PRIVATE KEY-----"]
+# Huecos de las plantillas sin rellenar: «<...>», «<reto>», «<n>» o un texto entre «< >» con espacios
+# («<Qué duele hoy, a quién...>»). No cuentan las etiquetas HTML («<br>», «<a href=...>»).
+PATRON_RELLENO = re.compile(r"<(?!/?(?:a|br|img|div|span|p|sub|sup|details|summary|table|tr|td|th)\b)"
+                            r"(?:\.\.\.|reto|n|[^<>\n]*\s[^<>\n]*)>")
+CODIGO = re.compile(r"```.*?```|`[^`\n]*`", re.DOTALL)
 
 
 def fila(comprobacion: str, ok: bool, detalle: str = "") -> dict:
@@ -23,7 +28,9 @@ def fila(comprobacion: str, ok: bool, detalle: str = "") -> dict:
 
 
 def comprobar_documentos(raiz: Path) -> list[dict]:
-    """Una fila por documento de ``DOCUMENTOS``: existe y tiene al menos 300 caracteres."""
+    """Una fila por documento de ``DOCUMENTOS``: existe, tiene al menos 300 caracteres y no le quedan huecos de la
+    plantilla (``PATRON_RELLENO``, sin contar los bloques e intervalos de código, ``CODIGO``). El detalle es
+    «no existe», «N caracteres» o, si quedan huecos, «N caracteres; M huecos de plantilla sin rellenar»."""
     raise NotImplementedError("Completa este bloque")
 
 

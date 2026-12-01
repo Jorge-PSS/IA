@@ -2,6 +2,8 @@
 
 Entregables del equipo: `documental/` y `docs/informe_validacion.md`.
 
+Plantilla: `docs/informe_validacion.md` ya está en la plantilla del proyecto (y en `plantillas/`).
+
 ## Reto 1. Pipeline documental del reto (70 min)
 
 Construid en `documental/` un pipeline que **genere el documento principal de vuestro reto** con el reparto de trabajo del apartado 12.4 (estructura y cifras por código, redacción por el LLM):
