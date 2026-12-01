@@ -363,6 +363,7 @@ pre.mermaid { background: var(--panel); text-align: center; }
 <li><a href="#paso-7-ejecuta-tus-primeros-ejemplos">Paso 7. Ejecuta tus primeros ejemplos</a></li>
 <li><a href="#paso-8-prepara-visual-studio-code">Paso 8. Prepara Visual Studio Code</a></li>
 <li><a href="#paso-9-lm-studio-opcional-hoy-lo-usaremos-en-la-sesion-2">Paso 9. LM Studio (opcional hoy, lo usaremos en la sesión 2)</a></li>
+<li><a href="#instalacion-desde-la-usb-del-curso">Instalación desde la USB del curso</a></li>
 <li><a href="#si-algo-falla">Si algo falla</a></li>
 <li><a href="#cada-dia-de-curso">Cada día de curso</a></li>
 <li><a href="#servidor-compartido">Servidor compartido</a></li>
@@ -400,6 +401,9 @@ pre.mermaid { background: var(--panel); text-align: center; }
 </tbody>
 </table></div>
 <p>Los comandos están pensados para <strong>Windows con PowerShell</strong>. Cuando cambian en macOS o Linux, se indica debajo.</p>
+<blockquote>
+<p><strong>¿Tienes la USB del curso?</strong> Si la red va lenta, el docente pasará una memoria USB con los programas, los modelos y las bibliotecas. Con ella no descargas nada: sigue el apartado <a href="#usb">Instalación desde la USB del curso</a>, que sustituye los pasos 1 a 4.</p>
+</blockquote>
 <h2 id="paso-1-instala-los-programas">Paso 1. Instala los programas</h2>
 <p>Instala estos cinco programas con las opciones por defecto:</p>
 <div class="tabla"><table>
@@ -541,6 +545,68 @@ Entorno listo para el curso.
 <li>Anota en qué se diferencian la experiencia y la velocidad respecto a Ollama.</li>
 </ol>
 <p>No tengas modelos cargados a la vez en Ollama y LM Studio: comparten la memoria del portátil.</p>
+<p><a id="usb"></a></p>
+<h2 id="instalacion-desde-la-usb-del-curso">Instalación desde la USB del curso</h2>
+<p>La USB sustituye las descargas de los <strong>pasos 1 a 4</strong>. Sirve para <strong>Windows de 64 bits</strong>; si usas macOS o Linux, sigue los pasos normales con Internet.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>En la USB</th>
+<th>Qué es</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>instaladores\</code></td>
+<td>Los cinco programas del paso 1, numerados en el orden de instalación</td>
+</tr>
+<tr>
+<td><code>ollama\models\</code></td>
+<td>Los modelos <code>granite4:micro</code> y <code>embeddinggemma</code></td>
+</tr>
+<tr>
+<td><code>instalar_modelos.ps1</code></td>
+<td>Script que copia los modelos a tu Ollama</td>
+</tr>
+<tr>
+<td><code>paquetes\</code></td>
+<td>Las bibliotecas de Python del curso</td>
+</tr>
+<tr>
+<td><code>repositorio\</code></td>
+<td>Una copia del repositorio del curso</td>
+</tr>
+<tr>
+<td><code>LEEME.txt</code></td>
+<td>Este mismo resumen</td>
+</tr>
+</tbody>
+</table></div>
+<p>En los comandos, cambia <code>D:</code> por la letra que tenga la USB en tu portátil (la ves en el Explorador de archivos).</p>
+<p><strong>1. Programas.</strong> Ejecuta con doble clic, en orden, los instaladores de <code>D:\instaladores</code> y sigue las indicaciones del paso 1 (en Python, marca «Add python.exe to PATH»). <code>5_lmstudio</code> es opcional hoy. Al terminar, cierra la terminal y abre una nueva.</p>
+<p><strong>2. Modelos.</strong> En lugar de <code>ollama pull</code>:</p>
+<div class="codehilite"><pre><span></span><code><span class="n">powershell</span> <span class="n">-ExecutionPolicy</span> <span class="n">Bypass</span> <span class="o">-File</span> <span class="n">D</span><span class="p">:\</span><span class="n">instalar_modelos</span><span class="p">.</span><span class="n">ps1</span>
+</code></pre></div>
+
+<p>Al final debe listar <code>granite4:micro</code> y <code>embeddinggemma</code>. No hace falta cerrar Ollama antes.</p>
+<p><strong>3. Repositorio.</strong> Si GitHub funciona, usa el comando del paso 3. Si no, clónalo desde la USB:</p>
+<div class="codehilite"><pre><span></span><code><span class="n">mkdir</span> <span class="n">C</span><span class="p">:\</span><span class="n">cursos</span>
+<span class="nb">cd </span><span class="n">C</span><span class="p">:\</span><span class="n">cursos</span>
+<span class="n">git</span> <span class="n">clone</span> <span class="n">D</span><span class="p">:\</span><span class="n">repositorio</span><span class="p">\</span><span class="n">curso-alumnado</span><span class="p">.</span><span class="n">bundle</span> <span class="n">curso-ia-generativa-agentic-llm-rag-alumnado</span>
+<span class="nb">cd </span><span class="n">curso-ia-generativa-agentic-llm-rag-alumnado</span>
+<span class="n">git</span> <span class="n">remote</span> <span class="nb">set-url</span> <span class="n">origin</span> <span class="n">https</span><span class="p">://</span><span class="n">github</span><span class="p">.</span><span class="n">com</span><span class="p">/</span><span class="n">yustech</span><span class="p">/</span><span class="n">curso-ia-generativa-agentic-llm-rag-alumnado</span><span class="p">.</span><span class="n">git</span>
+<span class="n">git</span> <span class="n">pull</span>
+</code></pre></div>
+
+<p>La línea <code>git remote set-url</code> hace que <code>git pull</code> traiga desde GitHub los materiales de los próximos días. Si el último <code>git pull</code> falla por la red, no pasa nada: hazlo más tarde.</p>
+<p><strong>4. Entorno virtual y bibliotecas.</strong> En lugar de <code>pip install -r requirements.txt</code>:</p>
+<div class="codehilite"><pre><span></span><code><span class="n">py</span> <span class="p">-</span><span class="n">3</span><span class="p">.</span><span class="n">12</span> <span class="n">-m</span> <span class="n">venv</span> <span class="p">.</span><span class="n">venv</span>
+<span class="p">.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">Activate</span><span class="p">.</span><span class="n">ps1</span>
+<span class="n">python</span> <span class="n">-m</span> <span class="n">pip</span> <span class="n">install</span> <span class="p">-</span><span class="n">-no-index</span> <span class="p">-</span><span class="n">-find-links</span> <span class="n">D</span><span class="p">:\</span><span class="n">paquetes</span> <span class="p">-</span><span class="n">-upgrade</span> <span class="n">pip</span>
+<span class="n">pip</span> <span class="n">install</span> <span class="p">-</span><span class="n">-no-index</span> <span class="p">-</span><span class="n">-find-links</span> <span class="n">D</span><span class="p">:\</span><span class="n">paquetes</span> <span class="n">-r</span> <span class="n">requirements</span><span class="p">.</span><span class="n">txt</span>
+</code></pre></div>
+
+<p>Desde aquí, sigue la guía con normalidad a partir del <strong>paso 5</strong>. Cuando termines, pasa la USB a la siguiente persona.</p>
 <h2 id="si-algo-falla">Si algo falla</h2>
 <div class="tabla"><table>
 <thead>

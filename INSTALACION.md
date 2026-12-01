@@ -13,6 +13,8 @@ Al terminar tendrás un modelo de lenguaje funcionando **en tu portátil**, sin 
 
 Los comandos están pensados para **Windows con PowerShell**. Cuando cambian en macOS o Linux, se indica debajo.
 
+> **¿Tienes la USB del curso?** Si la red va lenta, el docente pasará una memoria USB con los programas, los modelos y las bibliotecas. Con ella no descargas nada: sigue el apartado [Instalación desde la USB del curso](#usb), que sustituye los pasos 1 a 4.
+
 ## Paso 1. Instala los programas
 
 Instala estos cinco programas con las opciones por defecto:
@@ -152,6 +154,57 @@ Desde ahora puedes trabajar siempre desde la terminal de Visual Studio Code.
 3. Anota en qué se diferencian la experiencia y la velocidad respecto a Ollama.
 
 No tengas modelos cargados a la vez en Ollama y LM Studio: comparten la memoria del portátil.
+
+<a id="usb"></a>
+
+## Instalación desde la USB del curso
+
+La USB sustituye las descargas de los **pasos 1 a 4**. Sirve para **Windows de 64 bits**; si usas macOS o Linux, sigue los pasos normales con Internet.
+
+| En la USB | Qué es |
+| --- | --- |
+| `instaladores\` | Los cinco programas del paso 1, numerados en el orden de instalación |
+| `ollama\models\` | Los modelos `granite4:micro` y `embeddinggemma` |
+| `instalar_modelos.ps1` | Script que copia los modelos a tu Ollama |
+| `paquetes\` | Las bibliotecas de Python del curso |
+| `repositorio\` | Una copia del repositorio del curso |
+| `LEEME.txt` | Este mismo resumen |
+
+En los comandos, cambia `D:` por la letra que tenga la USB en tu portátil (la ves en el Explorador de archivos).
+
+**1. Programas.** Ejecuta con doble clic, en orden, los instaladores de `D:\instaladores` y sigue las indicaciones del paso 1 (en Python, marca «Add python.exe to PATH»). `5_lmstudio` es opcional hoy. Al terminar, cierra la terminal y abre una nueva.
+
+**2. Modelos.** En lugar de `ollama pull`:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File D:\instalar_modelos.ps1
+```
+
+Al final debe listar `granite4:micro` y `embeddinggemma`. No hace falta cerrar Ollama antes.
+
+**3. Repositorio.** Si GitHub funciona, usa el comando del paso 3. Si no, clónalo desde la USB:
+
+```powershell
+mkdir C:\cursos
+cd C:\cursos
+git clone D:\repositorio\curso-alumnado.bundle curso-ia-generativa-agentic-llm-rag-alumnado
+cd curso-ia-generativa-agentic-llm-rag-alumnado
+git remote set-url origin https://github.com/yustech/curso-ia-generativa-agentic-llm-rag-alumnado.git
+git pull
+```
+
+La línea `git remote set-url` hace que `git pull` traiga desde GitHub los materiales de los próximos días. Si el último `git pull` falla por la red, no pasa nada: hazlo más tarde.
+
+**4. Entorno virtual y bibliotecas.** En lugar de `pip install -r requirements.txt`:
+
+```powershell
+py -3.12 -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install --no-index --find-links D:\paquetes --upgrade pip
+pip install --no-index --find-links D:\paquetes -r requirements.txt
+```
+
+Desde aquí, sigue la guía con normalidad a partir del **paso 5**. Cuando termines, pasa la USB a la siguiente persona.
 
 ## Si algo falla
 
