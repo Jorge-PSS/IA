@@ -1,0 +1,649 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instalación del entorno · Inteligencia Artificial Generativa, Agentic AI, LLM y RAG</title>
+<style>
+:root {
+  --fondo: #fbfaf7; --panel: #ffffff; --texto: #1f2328; --suave: #5b6470;
+  --borde: #e2ddd3; --acento: #2f6f9f; --acento-suave: #e8f1f8;
+  --codigo: #f4f1ea; --tabla: #f7f4ee;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fondo: #15181c; --panel: #1c2026; --texto: #e6e8eb; --suave: #a0a8b3;
+    --borde: #2e343c; --acento: #7db8e3; --acento-suave: #1f2c38;
+    --codigo: #22272e; --tabla: #20252b;
+  }
+}
+:root[data-theme="dark"] {
+  --fondo: #15181c; --panel: #1c2026; --texto: #e6e8eb; --suave: #a0a8b3;
+  --borde: #2e343c; --acento: #7db8e3; --acento-suave: #1f2c38;
+  --codigo: #22272e; --tabla: #20252b;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+body {
+  margin: 0; background: var(--fondo); color: var(--texto);
+  font: 17px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+a { color: var(--acento); }
+header.barra {
+  position: sticky; top: 0; z-index: 5; display: flex; gap: 1rem;
+  align-items: center; padding: .7rem 1.25rem; background: var(--panel);
+  border-bottom: 1px solid var(--borde);
+}
+header.barra .curso { font-weight: 650; text-decoration: none; color: var(--texto); }
+header.barra nav { margin-left: auto; display: flex; gap: .9rem; flex-wrap: wrap; font-size: .92rem; }
+header.barra button {
+  font: inherit; font-size: .85rem; padding: .25rem .6rem; cursor: pointer;
+  background: transparent; color: var(--suave); border: 1px solid var(--borde); border-radius: 6px;
+}
+.pagina { display: grid; grid-template-columns: 17rem minmax(0, 1fr); max-width: 78rem; margin: 0 auto; }
+aside.indice {
+  position: sticky; top: 3.4rem; align-self: start; max-height: calc(100vh - 3.4rem);
+  overflow: auto; padding: 1.5rem 1rem 2rem 1.25rem; font-size: .9rem;
+}
+aside.indice .rotulo { text-transform: uppercase; letter-spacing: .06em; font-size: .72rem; color: var(--suave); }
+aside.indice ul { list-style: none; margin: .4rem 0 0; padding: 0; }
+aside.indice ul ul { padding-left: .9rem; margin: 0; }
+aside.indice a { display: block; padding: .18rem 0; color: var(--suave); text-decoration: none; }
+aside.indice a:hover { color: var(--acento); }
+main { padding: 2rem 1.5rem 5rem; min-width: 0; max-width: 52rem; }
+h1 { font-size: 2.1rem; line-height: 1.2; margin: 0 0 1rem; text-wrap: balance; }
+h2 { font-size: 1.5rem; margin: 2.8rem 0 .8rem; padding-top: .6rem; border-top: 1px solid var(--borde); }
+h3 { font-size: 1.15rem; margin: 2rem 0 .5rem; }
+hr { display: none; }
+p, li { text-wrap: pretty; }
+code { font: .88em/1.5 ui-monospace, "Cascadia Code", Consolas, Menlo, monospace; background: var(--codigo); padding: .12em .35em; border-radius: 4px; }
+.codehilite, pre { background: var(--codigo); border: 1px solid var(--borde); border-radius: 8px; overflow-x: auto; }
+.codehilite pre { border: 0; margin: 0; }
+pre { padding: .9rem 1rem; margin: 1rem 0; }
+pre code { background: none; padding: 0; font-size: .9rem; }
+.tabla { overflow-x: auto; margin: 1rem 0; }
+table { border-collapse: collapse; width: 100%; font-size: .94rem; }
+th, td { text-align: left; padding: .5rem .7rem; border-bottom: 1px solid var(--borde); vertical-align: top; }
+th { background: var(--tabla); font-weight: 600; }
+.pie { display: flex; justify-content: space-between; gap: 1rem; margin-top: 3.5rem; padding-top: 1.2rem; border-top: 1px solid var(--borde); font-size: .95rem; }
+.tarjetas { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+.tarjeta { background: var(--panel); border: 1px solid var(--borde); border-radius: 10px; padding: 1.1rem 1.2rem; }
+.tarjeta .num { color: var(--acento); font-weight: 650; font-size: .85rem; letter-spacing: .04em; text-transform: uppercase; }
+.tarjeta h3 { margin: .2rem 0 .5rem; }
+.tarjeta .enlaces { display: flex; gap: .9rem; flex-wrap: wrap; font-size: .92rem; }
+.tarjeta.pendiente { opacity: .6; }
+.portada { max-width: 62rem; margin: 0 auto; padding: 2.5rem 1.5rem 5rem; }
+.portada .entrada { color: var(--suave); max-width: 44rem; }
+@media (max-width: 860px) {
+  .pagina { grid-template-columns: 1fr; }
+  aside.indice { display: none; }
+  main { padding: 1.5rem 1rem 4rem; }
+  body { font-size: 16px; }
+}
+@media print {
+  header.barra, aside.indice, .pie { display: none; }
+  .pagina { display: block; }
+  body { font-size: 11pt; background: #fff; color: #000; }
+  h2 { break-after: avoid; } pre, table { break-inside: avoid; }
+}
+pre { line-height: 125%; }
+td.linenos .normal { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #666666; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.codehilite .hll { background-color: #ffffcc }
+.codehilite { background: #f0f0f0; }
+.codehilite .c { color: #60A0B0; font-style: italic } /* Comment */
+.codehilite .err { border: 1px solid #F00 } /* Error */
+.codehilite .k { color: #007020; font-weight: bold } /* Keyword */
+.codehilite .o { color: #666 } /* Operator */
+.codehilite .ch { color: #60A0B0; font-style: italic } /* Comment.Hashbang */
+.codehilite .cm { color: #60A0B0; font-style: italic } /* Comment.Multiline */
+.codehilite .cp { color: #007020 } /* Comment.Preproc */
+.codehilite .cpf { color: #60A0B0; font-style: italic } /* Comment.PreprocFile */
+.codehilite .c1 { color: #60A0B0; font-style: italic } /* Comment.Single */
+.codehilite .cs { color: #60A0B0; background-color: #FFF0F0 } /* Comment.Special */
+.codehilite .gd { color: #A00000 } /* Generic.Deleted */
+.codehilite .ge { font-style: italic } /* Generic.Emph */
+.codehilite .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.codehilite .gr { color: #F00 } /* Generic.Error */
+.codehilite .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.codehilite .gi { color: #00A000 } /* Generic.Inserted */
+.codehilite .go { color: #888 } /* Generic.Output */
+.codehilite .gp { color: #C65D09; font-weight: bold } /* Generic.Prompt */
+.codehilite .gs { font-weight: bold } /* Generic.Strong */
+.codehilite .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.codehilite .gt { color: #04D } /* Generic.Traceback */
+.codehilite .kc { color: #007020; font-weight: bold } /* Keyword.Constant */
+.codehilite .kd { color: #007020; font-weight: bold } /* Keyword.Declaration */
+.codehilite .kn { color: #007020; font-weight: bold } /* Keyword.Namespace */
+.codehilite .kp { color: #007020 } /* Keyword.Pseudo */
+.codehilite .kr { color: #007020; font-weight: bold } /* Keyword.Reserved */
+.codehilite .kt { color: #902000 } /* Keyword.Type */
+.codehilite .m { color: #40A070 } /* Literal.Number */
+.codehilite .s { color: #4070A0 } /* Literal.String */
+.codehilite .na { color: #4070A0 } /* Name.Attribute */
+.codehilite .nb { color: #007020 } /* Name.Builtin */
+.codehilite .nc { color: #0E84B5; font-weight: bold } /* Name.Class */
+.codehilite .no { color: #60ADD5 } /* Name.Constant */
+.codehilite .nd { color: #555; font-weight: bold } /* Name.Decorator */
+.codehilite .ni { color: #D55537; font-weight: bold } /* Name.Entity */
+.codehilite .ne { color: #007020 } /* Name.Exception */
+.codehilite .nf { color: #06287E } /* Name.Function */
+.codehilite .nl { color: #002070; font-weight: bold } /* Name.Label */
+.codehilite .nn { color: #0E84B5; font-weight: bold } /* Name.Namespace */
+.codehilite .nt { color: #062873; font-weight: bold } /* Name.Tag */
+.codehilite .nv { color: #BB60D5 } /* Name.Variable */
+.codehilite .ow { color: #007020; font-weight: bold } /* Operator.Word */
+.codehilite .w { color: #BBB } /* Text.Whitespace */
+.codehilite .mb { color: #40A070 } /* Literal.Number.Bin */
+.codehilite .mf { color: #40A070 } /* Literal.Number.Float */
+.codehilite .mh { color: #40A070 } /* Literal.Number.Hex */
+.codehilite .mi { color: #40A070 } /* Literal.Number.Integer */
+.codehilite .mo { color: #40A070 } /* Literal.Number.Oct */
+.codehilite .sa { color: #4070A0 } /* Literal.String.Affix */
+.codehilite .sb { color: #4070A0 } /* Literal.String.Backtick */
+.codehilite .sc { color: #4070A0 } /* Literal.String.Char */
+.codehilite .dl { color: #4070A0 } /* Literal.String.Delimiter */
+.codehilite .sd { color: #4070A0; font-style: italic } /* Literal.String.Doc */
+.codehilite .s2 { color: #4070A0 } /* Literal.String.Double */
+.codehilite .se { color: #4070A0; font-weight: bold } /* Literal.String.Escape */
+.codehilite .sh { color: #4070A0 } /* Literal.String.Heredoc */
+.codehilite .si { color: #70A0D0; font-style: italic } /* Literal.String.Interpol */
+.codehilite .sx { color: #C65D09 } /* Literal.String.Other */
+.codehilite .sr { color: #235388 } /* Literal.String.Regex */
+.codehilite .s1 { color: #4070A0 } /* Literal.String.Single */
+.codehilite .ss { color: #517918 } /* Literal.String.Symbol */
+.codehilite .bp { color: #007020 } /* Name.Builtin.Pseudo */
+.codehilite .fm { color: #06287E } /* Name.Function.Magic */
+.codehilite .vc { color: #BB60D5 } /* Name.Variable.Class */
+.codehilite .vg { color: #BB60D5 } /* Name.Variable.Global */
+.codehilite .vi { color: #BB60D5 } /* Name.Variable.Instance */
+.codehilite .vm { color: #BB60D5 } /* Name.Variable.Magic */
+.codehilite .il { color: #40A070 } /* Literal.Number.Integer.Long */
+@media (prefers-color-scheme: dark) {
+:root:not([data-theme="light"]) pre { line-height: 125%; }
+:root:not([data-theme="light"]) td.linenos .normal { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+:root:not([data-theme="light"]) span.linenos { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+:root:not([data-theme="light"]) td.linenos .special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+:root:not([data-theme="light"]) span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+:root:not([data-theme="light"]) .codehilite .hll { background-color: #6e7681 }
+:root:not([data-theme="light"]) .codehilite { background: #0d1117; color: #E6EDF3 }
+:root:not([data-theme="light"]) .codehilite .c { color: #8B949E; font-style: italic } /* Comment */
+:root:not([data-theme="light"]) .codehilite .err { color: #F85149 } /* Error */
+:root:not([data-theme="light"]) .codehilite .esc { color: #E6EDF3 } /* Escape */
+:root:not([data-theme="light"]) .codehilite .g { color: #E6EDF3 } /* Generic */
+:root:not([data-theme="light"]) .codehilite .k { color: #FF7B72 } /* Keyword */
+:root:not([data-theme="light"]) .codehilite .l { color: #A5D6FF } /* Literal */
+:root:not([data-theme="light"]) .codehilite .n { color: #E6EDF3 } /* Name */
+:root:not([data-theme="light"]) .codehilite .o { color: #FF7B72; font-weight: bold } /* Operator */
+:root:not([data-theme="light"]) .codehilite .x { color: #E6EDF3 } /* Other */
+:root:not([data-theme="light"]) .codehilite .p { color: #E6EDF3 } /* Punctuation */
+:root:not([data-theme="light"]) .codehilite .ch { color: #8B949E; font-style: italic } /* Comment.Hashbang */
+:root:not([data-theme="light"]) .codehilite .cm { color: #8B949E; font-style: italic } /* Comment.Multiline */
+:root:not([data-theme="light"]) .codehilite .cp { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Preproc */
+:root:not([data-theme="light"]) .codehilite .cpf { color: #8B949E; font-style: italic } /* Comment.PreprocFile */
+:root:not([data-theme="light"]) .codehilite .c1 { color: #8B949E; font-style: italic } /* Comment.Single */
+:root:not([data-theme="light"]) .codehilite .cs { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Special */
+:root:not([data-theme="light"]) .codehilite .gd { color: #FFA198; background-color: #490202 } /* Generic.Deleted */
+:root:not([data-theme="light"]) .codehilite .ge { color: #E6EDF3; font-style: italic } /* Generic.Emph */
+:root:not([data-theme="light"]) .codehilite .ges { color: #E6EDF3; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+:root:not([data-theme="light"]) .codehilite .gr { color: #FFA198 } /* Generic.Error */
+:root:not([data-theme="light"]) .codehilite .gh { color: #79C0FF; font-weight: bold } /* Generic.Heading */
+:root:not([data-theme="light"]) .codehilite .gi { color: #56D364; background-color: #0F5323 } /* Generic.Inserted */
+:root:not([data-theme="light"]) .codehilite .go { color: #8B949E } /* Generic.Output */
+:root:not([data-theme="light"]) .codehilite .gp { color: #8B949E } /* Generic.Prompt */
+:root:not([data-theme="light"]) .codehilite .gs { color: #E6EDF3; font-weight: bold } /* Generic.Strong */
+:root:not([data-theme="light"]) .codehilite .gu { color: #79C0FF } /* Generic.Subheading */
+:root:not([data-theme="light"]) .codehilite .gt { color: #FF7B72 } /* Generic.Traceback */
+:root:not([data-theme="light"]) .codehilite .g-Underline { color: #E6EDF3; text-decoration: underline } /* Generic.Underline */
+:root:not([data-theme="light"]) .codehilite .kc { color: #79C0FF } /* Keyword.Constant */
+:root:not([data-theme="light"]) .codehilite .kd { color: #FF7B72 } /* Keyword.Declaration */
+:root:not([data-theme="light"]) .codehilite .kn { color: #FF7B72 } /* Keyword.Namespace */
+:root:not([data-theme="light"]) .codehilite .kp { color: #79C0FF } /* Keyword.Pseudo */
+:root:not([data-theme="light"]) .codehilite .kr { color: #FF7B72 } /* Keyword.Reserved */
+:root:not([data-theme="light"]) .codehilite .kt { color: #FF7B72 } /* Keyword.Type */
+:root:not([data-theme="light"]) .codehilite .ld { color: #79C0FF } /* Literal.Date */
+:root:not([data-theme="light"]) .codehilite .m { color: #A5D6FF } /* Literal.Number */
+:root:not([data-theme="light"]) .codehilite .s { color: #A5D6FF } /* Literal.String */
+:root:not([data-theme="light"]) .codehilite .na { color: #E6EDF3 } /* Name.Attribute */
+:root:not([data-theme="light"]) .codehilite .nb { color: #E6EDF3 } /* Name.Builtin */
+:root:not([data-theme="light"]) .codehilite .nc { color: #F0883E; font-weight: bold } /* Name.Class */
+:root:not([data-theme="light"]) .codehilite .no { color: #79C0FF; font-weight: bold } /* Name.Constant */
+:root:not([data-theme="light"]) .codehilite .nd { color: #D2A8FF; font-weight: bold } /* Name.Decorator */
+:root:not([data-theme="light"]) .codehilite .ni { color: #FFA657 } /* Name.Entity */
+:root:not([data-theme="light"]) .codehilite .ne { color: #F0883E; font-weight: bold } /* Name.Exception */
+:root:not([data-theme="light"]) .codehilite .nf { color: #D2A8FF; font-weight: bold } /* Name.Function */
+:root:not([data-theme="light"]) .codehilite .nl { color: #79C0FF; font-weight: bold } /* Name.Label */
+:root:not([data-theme="light"]) .codehilite .nn { color: #FF7B72 } /* Name.Namespace */
+:root:not([data-theme="light"]) .codehilite .nx { color: #E6EDF3 } /* Name.Other */
+:root:not([data-theme="light"]) .codehilite .py { color: #79C0FF } /* Name.Property */
+:root:not([data-theme="light"]) .codehilite .nt { color: #7EE787 } /* Name.Tag */
+:root:not([data-theme="light"]) .codehilite .nv { color: #79C0FF } /* Name.Variable */
+:root:not([data-theme="light"]) .codehilite .ow { color: #FF7B72; font-weight: bold } /* Operator.Word */
+:root:not([data-theme="light"]) .codehilite .pm { color: #E6EDF3 } /* Punctuation.Marker */
+:root:not([data-theme="light"]) .codehilite .w { color: #6E7681 } /* Text.Whitespace */
+:root:not([data-theme="light"]) .codehilite .mb { color: #A5D6FF } /* Literal.Number.Bin */
+:root:not([data-theme="light"]) .codehilite .mf { color: #A5D6FF } /* Literal.Number.Float */
+:root:not([data-theme="light"]) .codehilite .mh { color: #A5D6FF } /* Literal.Number.Hex */
+:root:not([data-theme="light"]) .codehilite .mi { color: #A5D6FF } /* Literal.Number.Integer */
+:root:not([data-theme="light"]) .codehilite .mo { color: #A5D6FF } /* Literal.Number.Oct */
+:root:not([data-theme="light"]) .codehilite .sa { color: #79C0FF } /* Literal.String.Affix */
+:root:not([data-theme="light"]) .codehilite .sb { color: #A5D6FF } /* Literal.String.Backtick */
+:root:not([data-theme="light"]) .codehilite .sc { color: #A5D6FF } /* Literal.String.Char */
+:root:not([data-theme="light"]) .codehilite .dl { color: #79C0FF } /* Literal.String.Delimiter */
+:root:not([data-theme="light"]) .codehilite .sd { color: #A5D6FF } /* Literal.String.Doc */
+:root:not([data-theme="light"]) .codehilite .s2 { color: #A5D6FF } /* Literal.String.Double */
+:root:not([data-theme="light"]) .codehilite .se { color: #79C0FF } /* Literal.String.Escape */
+:root:not([data-theme="light"]) .codehilite .sh { color: #79C0FF } /* Literal.String.Heredoc */
+:root:not([data-theme="light"]) .codehilite .si { color: #A5D6FF } /* Literal.String.Interpol */
+:root:not([data-theme="light"]) .codehilite .sx { color: #A5D6FF } /* Literal.String.Other */
+:root:not([data-theme="light"]) .codehilite .sr { color: #79C0FF } /* Literal.String.Regex */
+:root:not([data-theme="light"]) .codehilite .s1 { color: #A5D6FF } /* Literal.String.Single */
+:root:not([data-theme="light"]) .codehilite .ss { color: #A5D6FF } /* Literal.String.Symbol */
+:root:not([data-theme="light"]) .codehilite .bp { color: #E6EDF3 } /* Name.Builtin.Pseudo */
+:root:not([data-theme="light"]) .codehilite .fm { color: #D2A8FF; font-weight: bold } /* Name.Function.Magic */
+:root:not([data-theme="light"]) .codehilite .vc { color: #79C0FF } /* Name.Variable.Class */
+:root:not([data-theme="light"]) .codehilite .vg { color: #79C0FF } /* Name.Variable.Global */
+:root:not([data-theme="light"]) .codehilite .vi { color: #79C0FF } /* Name.Variable.Instance */
+:root:not([data-theme="light"]) .codehilite .vm { color: #79C0FF } /* Name.Variable.Magic */
+:root:not([data-theme="light"]) .codehilite .il { color: #A5D6FF } /* Literal.Number.Integer.Long */
+}
+:root[data-theme="dark"] pre { line-height: 125%; }
+:root[data-theme="dark"] td.linenos .normal { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+:root[data-theme="dark"] span.linenos { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+:root[data-theme="dark"] td.linenos .special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+:root[data-theme="dark"] span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+:root[data-theme="dark"] .codehilite .hll { background-color: #6e7681 }
+:root[data-theme="dark"] .codehilite { background: #0d1117; color: #E6EDF3 }
+:root[data-theme="dark"] .codehilite .c { color: #8B949E; font-style: italic } /* Comment */
+:root[data-theme="dark"] .codehilite .err { color: #F85149 } /* Error */
+:root[data-theme="dark"] .codehilite .esc { color: #E6EDF3 } /* Escape */
+:root[data-theme="dark"] .codehilite .g { color: #E6EDF3 } /* Generic */
+:root[data-theme="dark"] .codehilite .k { color: #FF7B72 } /* Keyword */
+:root[data-theme="dark"] .codehilite .l { color: #A5D6FF } /* Literal */
+:root[data-theme="dark"] .codehilite .n { color: #E6EDF3 } /* Name */
+:root[data-theme="dark"] .codehilite .o { color: #FF7B72; font-weight: bold } /* Operator */
+:root[data-theme="dark"] .codehilite .x { color: #E6EDF3 } /* Other */
+:root[data-theme="dark"] .codehilite .p { color: #E6EDF3 } /* Punctuation */
+:root[data-theme="dark"] .codehilite .ch { color: #8B949E; font-style: italic } /* Comment.Hashbang */
+:root[data-theme="dark"] .codehilite .cm { color: #8B949E; font-style: italic } /* Comment.Multiline */
+:root[data-theme="dark"] .codehilite .cp { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Preproc */
+:root[data-theme="dark"] .codehilite .cpf { color: #8B949E; font-style: italic } /* Comment.PreprocFile */
+:root[data-theme="dark"] .codehilite .c1 { color: #8B949E; font-style: italic } /* Comment.Single */
+:root[data-theme="dark"] .codehilite .cs { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Special */
+:root[data-theme="dark"] .codehilite .gd { color: #FFA198; background-color: #490202 } /* Generic.Deleted */
+:root[data-theme="dark"] .codehilite .ge { color: #E6EDF3; font-style: italic } /* Generic.Emph */
+:root[data-theme="dark"] .codehilite .ges { color: #E6EDF3; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+:root[data-theme="dark"] .codehilite .gr { color: #FFA198 } /* Generic.Error */
+:root[data-theme="dark"] .codehilite .gh { color: #79C0FF; font-weight: bold } /* Generic.Heading */
+:root[data-theme="dark"] .codehilite .gi { color: #56D364; background-color: #0F5323 } /* Generic.Inserted */
+:root[data-theme="dark"] .codehilite .go { color: #8B949E } /* Generic.Output */
+:root[data-theme="dark"] .codehilite .gp { color: #8B949E } /* Generic.Prompt */
+:root[data-theme="dark"] .codehilite .gs { color: #E6EDF3; font-weight: bold } /* Generic.Strong */
+:root[data-theme="dark"] .codehilite .gu { color: #79C0FF } /* Generic.Subheading */
+:root[data-theme="dark"] .codehilite .gt { color: #FF7B72 } /* Generic.Traceback */
+:root[data-theme="dark"] .codehilite .g-Underline { color: #E6EDF3; text-decoration: underline } /* Generic.Underline */
+:root[data-theme="dark"] .codehilite .kc { color: #79C0FF } /* Keyword.Constant */
+:root[data-theme="dark"] .codehilite .kd { color: #FF7B72 } /* Keyword.Declaration */
+:root[data-theme="dark"] .codehilite .kn { color: #FF7B72 } /* Keyword.Namespace */
+:root[data-theme="dark"] .codehilite .kp { color: #79C0FF } /* Keyword.Pseudo */
+:root[data-theme="dark"] .codehilite .kr { color: #FF7B72 } /* Keyword.Reserved */
+:root[data-theme="dark"] .codehilite .kt { color: #FF7B72 } /* Keyword.Type */
+:root[data-theme="dark"] .codehilite .ld { color: #79C0FF } /* Literal.Date */
+:root[data-theme="dark"] .codehilite .m { color: #A5D6FF } /* Literal.Number */
+:root[data-theme="dark"] .codehilite .s { color: #A5D6FF } /* Literal.String */
+:root[data-theme="dark"] .codehilite .na { color: #E6EDF3 } /* Name.Attribute */
+:root[data-theme="dark"] .codehilite .nb { color: #E6EDF3 } /* Name.Builtin */
+:root[data-theme="dark"] .codehilite .nc { color: #F0883E; font-weight: bold } /* Name.Class */
+:root[data-theme="dark"] .codehilite .no { color: #79C0FF; font-weight: bold } /* Name.Constant */
+:root[data-theme="dark"] .codehilite .nd { color: #D2A8FF; font-weight: bold } /* Name.Decorator */
+:root[data-theme="dark"] .codehilite .ni { color: #FFA657 } /* Name.Entity */
+:root[data-theme="dark"] .codehilite .ne { color: #F0883E; font-weight: bold } /* Name.Exception */
+:root[data-theme="dark"] .codehilite .nf { color: #D2A8FF; font-weight: bold } /* Name.Function */
+:root[data-theme="dark"] .codehilite .nl { color: #79C0FF; font-weight: bold } /* Name.Label */
+:root[data-theme="dark"] .codehilite .nn { color: #FF7B72 } /* Name.Namespace */
+:root[data-theme="dark"] .codehilite .nx { color: #E6EDF3 } /* Name.Other */
+:root[data-theme="dark"] .codehilite .py { color: #79C0FF } /* Name.Property */
+:root[data-theme="dark"] .codehilite .nt { color: #7EE787 } /* Name.Tag */
+:root[data-theme="dark"] .codehilite .nv { color: #79C0FF } /* Name.Variable */
+:root[data-theme="dark"] .codehilite .ow { color: #FF7B72; font-weight: bold } /* Operator.Word */
+:root[data-theme="dark"] .codehilite .pm { color: #E6EDF3 } /* Punctuation.Marker */
+:root[data-theme="dark"] .codehilite .w { color: #6E7681 } /* Text.Whitespace */
+:root[data-theme="dark"] .codehilite .mb { color: #A5D6FF } /* Literal.Number.Bin */
+:root[data-theme="dark"] .codehilite .mf { color: #A5D6FF } /* Literal.Number.Float */
+:root[data-theme="dark"] .codehilite .mh { color: #A5D6FF } /* Literal.Number.Hex */
+:root[data-theme="dark"] .codehilite .mi { color: #A5D6FF } /* Literal.Number.Integer */
+:root[data-theme="dark"] .codehilite .mo { color: #A5D6FF } /* Literal.Number.Oct */
+:root[data-theme="dark"] .codehilite .sa { color: #79C0FF } /* Literal.String.Affix */
+:root[data-theme="dark"] .codehilite .sb { color: #A5D6FF } /* Literal.String.Backtick */
+:root[data-theme="dark"] .codehilite .sc { color: #A5D6FF } /* Literal.String.Char */
+:root[data-theme="dark"] .codehilite .dl { color: #79C0FF } /* Literal.String.Delimiter */
+:root[data-theme="dark"] .codehilite .sd { color: #A5D6FF } /* Literal.String.Doc */
+:root[data-theme="dark"] .codehilite .s2 { color: #A5D6FF } /* Literal.String.Double */
+:root[data-theme="dark"] .codehilite .se { color: #79C0FF } /* Literal.String.Escape */
+:root[data-theme="dark"] .codehilite .sh { color: #79C0FF } /* Literal.String.Heredoc */
+:root[data-theme="dark"] .codehilite .si { color: #A5D6FF } /* Literal.String.Interpol */
+:root[data-theme="dark"] .codehilite .sx { color: #A5D6FF } /* Literal.String.Other */
+:root[data-theme="dark"] .codehilite .sr { color: #79C0FF } /* Literal.String.Regex */
+:root[data-theme="dark"] .codehilite .s1 { color: #A5D6FF } /* Literal.String.Single */
+:root[data-theme="dark"] .codehilite .ss { color: #A5D6FF } /* Literal.String.Symbol */
+:root[data-theme="dark"] .codehilite .bp { color: #E6EDF3 } /* Name.Builtin.Pseudo */
+:root[data-theme="dark"] .codehilite .fm { color: #D2A8FF; font-weight: bold } /* Name.Function.Magic */
+:root[data-theme="dark"] .codehilite .vc { color: #79C0FF } /* Name.Variable.Class */
+:root[data-theme="dark"] .codehilite .vg { color: #79C0FF } /* Name.Variable.Global */
+:root[data-theme="dark"] .codehilite .vi { color: #79C0FF } /* Name.Variable.Instance */
+:root[data-theme="dark"] .codehilite .vm { color: #79C0FF } /* Name.Variable.Magic */
+:root[data-theme="dark"] .codehilite .il { color: #A5D6FF } /* Literal.Number.Integer.Long */
+.codehilite { background: var(--codigo) !important; }
+.aviso-profe { border-left: 4px solid #c98a12; background: var(--acento-suave); padding: .6rem 1rem; border-radius: 6px; margin: 0 0 1.4rem; font-size: .95rem; }
+.ficha { display: flex; flex-wrap: wrap; gap: .4rem .8rem; margin: -.4rem 0 1.4rem; font-size: .9rem; color: var(--suave); }
+.ficha span { background: var(--acento-suave); padding: .1rem .6rem; border-radius: 20px; }
+.tarjeta .num.profe { color: #c98a12; }
+.seccion-indice { margin-top: 3rem; }
+pre.mermaid { background: var(--panel); text-align: center; }
+</style>
+
+</head>
+<body>
+<header class="barra">
+  <a class="curso" href="index.html">Inteligencia Artificial Generativa, Agentic AI, LLM y RAG</a>
+  <nav></nav>
+  <button type="button" data-cambiar-tema>Claro / oscuro</button>
+</header>
+<div class="pagina">
+<aside class="indice"><div class="rotulo">En esta página</div><div class="toc">
+<ul>
+<li><a href="#paso-1-instala-los-programas">Paso 1. Instala los programas</a></li>
+<li><a href="#paso-2-descarga-los-modelos">Paso 2. Descarga los modelos</a></li>
+<li><a href="#paso-3-descarga-el-repositorio">Paso 3. Descarga el repositorio</a></li>
+<li><a href="#paso-4-crea-el-entorno-virtual-e-instala-las-dependencias">Paso 4. Crea el entorno virtual e instala las dependencias</a></li>
+<li><a href="#paso-5-crea-tu-configuracion">Paso 5. Crea tu configuración</a></li>
+<li><a href="#paso-6-comprueba-que-todo-funciona">Paso 6. Comprueba que todo funciona</a></li>
+<li><a href="#paso-7-ejecuta-tus-primeros-ejemplos">Paso 7. Ejecuta tus primeros ejemplos</a></li>
+<li><a href="#paso-8-prepara-visual-studio-code">Paso 8. Prepara Visual Studio Code</a></li>
+<li><a href="#paso-9-lm-studio-opcional-hoy-lo-usaremos-en-la-sesion-2">Paso 9. LM Studio (opcional hoy, lo usaremos en la sesión 2)</a></li>
+<li><a href="#si-algo-falla">Si algo falla</a></li>
+<li><a href="#cada-dia-de-curso">Cada día de curso</a></li>
+<li><a href="#servidor-compartido">Servidor compartido</a></li>
+</ul>
+</div>
+</aside>
+<main>
+<h1 id="instalacion-del-entorno-del-curso">Instalación del entorno del curso</h1>
+<p>Esta guía deja tu portátil listo para todo el curso. La haremos juntos en la primera sesión (ejercicio 0). Sigue los pasos en orden y no pases al siguiente hasta que el anterior funcione.</p>
+<p>Al terminar tendrás un modelo de lenguaje funcionando <strong>en tu portátil</strong>, sin enviar datos a ningún servicio externo, y el repositorio del curso listo para programar contra él.</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Necesitas</th>
+<th>Cuánto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Memoria RAM</td>
+<td>16 GB</td>
+</tr>
+<tr>
+<td>Disco libre</td>
+<td>40 GB</td>
+</tr>
+<tr>
+<td>Permisos</td>
+<td>Instalar programas en el portátil</td>
+</tr>
+<tr>
+<td>Tiempo</td>
+<td>Unos 45 minutos, la mayor parte en descargas</td>
+</tr>
+</tbody>
+</table></div>
+<p>Los comandos están pensados para <strong>Windows con PowerShell</strong>. Cuando cambian en macOS o Linux, se indica debajo.</p>
+<h2 id="paso-1-instala-los-programas">Paso 1. Instala los programas</h2>
+<p>Instala estos cinco programas con las opciones por defecto:</p>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Programa</th>
+<th>Para qué</th>
+<th>Dónde</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Python 3.12</td>
+<td>Lenguaje de los laboratorios</td>
+<td><a href="https://www.python.org/downloads/" target="_blank" rel="noopener">python.org/downloads</a></td>
+</tr>
+<tr>
+<td>Git</td>
+<td>Descargar el repositorio y entregar las prácticas</td>
+<td><a href="https://git-scm.com/" target="_blank" rel="noopener">git-scm.com</a></td>
+</tr>
+<tr>
+<td>Visual Studio Code</td>
+<td>Editor</td>
+<td><a href="https://code.visualstudio.com/" target="_blank" rel="noopener">code.visualstudio.com</a></td>
+</tr>
+<tr>
+<td>Ollama</td>
+<td>Motor que descarga y ejecuta los modelos</td>
+<td><a href="https://ollama.com/download" target="_blank" rel="noopener">ollama.com/download</a></td>
+</tr>
+<tr>
+<td>LM Studio</td>
+<td>Interfaz gráfica para explorar modelos</td>
+<td><a href="https://lmstudio.ai/" target="_blank" rel="noopener">lmstudio.ai</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Tres detalles importantes:</p>
+<ul>
+<li><strong>Python:</strong> en Windows marca la casilla <strong>«Add python.exe to PATH»</strong> en la primera pantalla del instalador. Instala la versión <strong>3.12</strong>. Otras versiones pueden funcionar, pero el curso está probado con esta.</li>
+<li><strong>Visual Studio Code:</strong> al abrirlo, instala la extensión <strong>Python</strong> (de Microsoft) desde el panel de extensiones.</li>
+<li><strong>Ollama:</strong> tras instalarlo queda funcionando en segundo plano. En Windows verás su icono junto al reloj.</li>
+</ul>
+<p>Cierra y vuelve a abrir la terminal para que reconozca los programas nuevos. Comprueba que están todos:</p>
+<div class="codehilite"><pre><span></span><code><span class="n">py</span> <span class="p">-</span><span class="n">3</span><span class="p">.</span><span class="n">12</span> <span class="p">-</span><span class="n">-version</span>
+<span class="n">git</span> <span class="p">-</span><span class="n">-version</span>
+<span class="n">ollama</span> <span class="p">-</span><span class="n">-version</span>
+</code></pre></div>
+
+<blockquote>
+<p>En macOS o Linux: <code>python3.12 --version</code> en lugar de <code>py -3.12 --version</code>.</p>
+</blockquote>
+<h2 id="paso-2-descarga-los-modelos">Paso 2. Descarga los modelos</h2>
+<p>Los dos modelos que usaremos todo el curso ocupan unos 2,7 GB:</p>
+<div class="codehilite"><pre><span></span><code><span class="n">ollama</span> <span class="n">pull</span> <span class="n">granite4</span><span class="p">:</span><span class="n">micro</span>
+<span class="n">ollama</span> <span class="n">pull</span> <span class="n">embeddinggemma</span>
+</code></pre></div>
+
+<ul>
+<li><code>granite4:micro</code> es el modelo de chat: rápido en 16 GB y capaz de usar herramientas y responder en JSON.</li>
+<li><code>embeddinggemma</code> convierte textos en vectores, la base del RAG a partir de la sesión 5.</li>
+</ul>
+<p>Pruébalo:</p>
+<div class="codehilite"><pre><span></span><code><span class="n">ollama</span> <span class="n">run</span> <span class="n">granite4</span><span class="p">:</span><span class="n">micro</span> <span class="s2">"Hola, ¿quién eres?"</span>
+</code></pre></div>
+
+<p>Si responde, el modelo ya funciona en tu portátil. Si la red va lenta, avisa al docente: hay una copia de los modelos en una memoria USB.</p>
+<h2 id="paso-3-descarga-el-repositorio">Paso 3. Descarga el repositorio</h2>
+<blockquote>
+<p><strong>Importante:</strong> guarda el curso en una carpeta <strong>fuera de OneDrive, Dropbox o Google Drive</strong>. Esos servicios sincronizan miles de ficheros del entorno de Python y bloquean las bases de datos de la sesión 6. Usa, por ejemplo, <code>C:\cursos</code>.</p>
+</blockquote>
+<div class="codehilite"><pre><span></span><code><span class="n">mkdir</span> <span class="n">C</span><span class="p">:\</span><span class="n">cursos</span>
+<span class="nb">cd </span><span class="n">C</span><span class="p">:\</span><span class="n">cursos</span>
+<span class="n">git</span> <span class="n">clone</span> <span class="n">https</span><span class="p">://</span><span class="n">github</span><span class="p">.</span><span class="n">com</span><span class="p">/</span><span class="n">yustech</span><span class="p">/</span><span class="n">curso-ia-generativa-agentic-llm-rag-alumnado</span><span class="p">.</span><span class="n">git</span>
+<span class="nb">cd </span><span class="n">curso-ia-generativa-agentic-llm-rag-alumnado</span>
+</code></pre></div>
+
+<blockquote>
+<p>En macOS o Linux: <code>mkdir -p ~/cursos &amp;&amp; cd ~/cursos</code> y después las dos últimas líneas.</p>
+</blockquote>
+<h2 id="paso-4-crea-el-entorno-virtual-e-instala-las-dependencias">Paso 4. Crea el entorno virtual e instala las dependencias</h2>
+<p>El entorno virtual es una copia de Python solo para este curso. Así las bibliotecas del curso no interfieren con las de otros proyectos.</p>
+<div class="codehilite"><pre><span></span><code><span class="n">py</span> <span class="p">-</span><span class="n">3</span><span class="p">.</span><span class="n">12</span> <span class="n">-m</span> <span class="n">venv</span> <span class="p">.</span><span class="n">venv</span>
+<span class="p">.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">Activate</span><span class="p">.</span><span class="n">ps1</span>
+</code></pre></div>
+
+<blockquote>
+<p>En macOS o Linux: <code>python3.12 -m venv .venv</code> y después <code>source .venv/bin/activate</code>.</p>
+</blockquote>
+<p>Si PowerShell responde con un error sobre la <strong>directiva de ejecución</strong>, ejecuta esto una vez y vuelve a activar el entorno:</p>
+<div class="codehilite"><pre><span></span><code><span class="nb">Set-ExecutionPolicy</span> <span class="n">-Scope</span> <span class="n">CurrentUser</span> <span class="n">RemoteSigned</span>
+</code></pre></div>
+
+<p>Sabrás que el entorno está activo porque la línea de la terminal empieza por <code>(.venv)</code>. Con el entorno activo, instala las bibliotecas del curso. Tarda unos minutos:</p>
+<div class="codehilite"><pre><span></span><code><span class="n">python</span> <span class="n">-m</span> <span class="n">pip</span> <span class="n">install</span> <span class="p">-</span><span class="n">-upgrade</span> <span class="n">pip</span>
+<span class="n">pip</span> <span class="n">install</span> <span class="n">-r</span> <span class="n">requirements</span><span class="p">.</span><span class="n">txt</span>
+</code></pre></div>
+
+<h2 id="paso-5-crea-tu-configuracion">Paso 5. Crea tu configuración</h2>
+<p>El fichero <code>.env</code> indica a qué motor y a qué modelos se conecta tu código. Créalo a partir del ejemplo:</p>
+<div class="codehilite"><pre><span></span><code><span class="nb">Copy-Item</span> <span class="p">.</span><span class="n">env</span><span class="p">.</span><span class="n">example</span> <span class="p">.</span><span class="n">env</span>
+</code></pre></div>
+
+<blockquote>
+<p>En macOS o Linux: <code>cp .env.example .env</code></p>
+</blockquote>
+<p>No hace falta cambiar nada: por defecto apunta a Ollama en tu portátil. El <code>.env</code> no se sube a Git, así que más adelante podrás poner en él la clave del servidor compartido sin riesgo.</p>
+<h2 id="paso-6-comprueba-que-todo-funciona">Paso 6. Comprueba que todo funciona</h2>
+<div class="codehilite"><pre><span></span><code><span class="n">python</span> <span class="n">comprobar_entorno</span><span class="p">.</span><span class="n">py</span>
+</code></pre></div>
+
+<p>Todas las líneas deben terminar en <code>OK</code>. Un <code>AVISO</code> no impide empezar; un <code>ERROR</code> sí, y debajo de cada uno aparece cómo resolverlo. El resultado correcto termina así:</p>
+<div class="codehilite"><pre><span></span><code>[OK   ] Chat responde en 4.6 s: «Listo»
+[OK   ] Embeddings funcionan (dimensión 768)
+
+Resultado: 0 errores, 0 avisos.
+Entorno listo para el curso.
+</code></pre></div>
+
+<p><strong>Haz una captura de pantalla de este resultado:</strong> forma parte del entregable de la sesión 1.</p>
+<h2 id="paso-7-ejecuta-tus-primeros-ejemplos">Paso 7. Ejecuta tus primeros ejemplos</h2>
+<div class="codehilite"><pre><span></span><code><span class="n">python</span> <span class="n">sesion_01_introduccion_ia</span><span class="p">/</span><span class="n">ejemplos</span><span class="p">/</span><span class="n">01_hola_llm</span><span class="p">.</span><span class="n">py</span>
+<span class="n">python</span> <span class="n">sesion_01_introduccion_ia</span><span class="p">/</span><span class="n">ejemplos</span><span class="p">/</span><span class="n">02_tres_paradigmas</span><span class="p">.</span><span class="n">py</span>
+</code></pre></div>
+
+<p>El primero hace una pregunta al modelo y muestra cuánto ha tardado y cuántos tokens ha usado. El segundo resuelve el mismo problema con reglas, con machine learning y con un LLM. Lo comentaremos en clase.</p>
+<h2 id="paso-8-prepara-visual-studio-code">Paso 8. Prepara Visual Studio Code</h2>
+<ol>
+<li>Abre la carpeta del repositorio: <strong>Archivo &gt; Abrir carpeta</strong> y elige <code>C:\cursos\curso-ia-generativa-agentic-llm-rag-alumnado</code>.</li>
+<li>Pulsa <code>Ctrl+Mayús+P</code>, escribe <strong>Python: Select Interpreter</strong> y elige el que contiene <code>.venv</code>.</li>
+<li>Abre una terminal nueva (<strong>Terminal &gt; Nuevo terminal</strong>). Debe empezar por <code>(.venv)</code>.</li>
+</ol>
+<p>Desde ahora puedes trabajar siempre desde la terminal de Visual Studio Code.</p>
+<h2 id="paso-9-lm-studio-opcional-hoy-lo-usaremos-en-la-sesion-2">Paso 9. LM Studio (opcional hoy, lo usaremos en la sesión 2)</h2>
+<ol>
+<li>Abre LM Studio, busca <code>granite-4.0-micro</code> y descarga la versión en formato <strong>GGUF</strong>.</li>
+<li>Carga el modelo y hazle la misma pregunta que en el paso 2.</li>
+<li>Anota en qué se diferencian la experiencia y la velocidad respecto a Ollama.</li>
+</ol>
+<p>No tengas modelos cargados a la vez en Ollama y LM Studio: comparten la memoria del portátil.</p>
+<h2 id="si-algo-falla">Si algo falla</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+<th>Síntoma</th>
+<th>Causa probable</th>
+<th>Solución</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>py</code> o <code>python</code> no se reconoce</td>
+<td>Python no está en el PATH o la terminal es anterior a la instalación</td>
+<td>Cierra y abre la terminal. Si sigue, reinstala Python marcando «Add python.exe to PATH»</td>
+</tr>
+<tr>
+<td>Se abre la Microsoft Store al escribir <code>python</code></td>
+<td>Alias de Windows</td>
+<td>Usa <code>py -3.12</code>, o desactiva el alias en <em>Configuración &gt; Aplicaciones &gt; Alias de ejecución</em></td>
+</tr>
+<tr>
+<td>Error de directiva de ejecución al activar <code>.venv</code></td>
+<td>PowerShell bloquea scripts</td>
+<td><code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code></td>
+</tr>
+<tr>
+<td><code>ModuleNotFoundError: No module named 'openai'</code></td>
+<td>El entorno virtual no está activo</td>
+<td><code>.venv\Scripts\Activate.ps1</code> y vuelve a ejecutar</td>
+</tr>
+<tr>
+<td><code>pip install</code> falla con errores de red o de certificado</td>
+<td>Proxy de la red corporativa</td>
+<td>Avisa al docente; prueba desde otra red o con la configuración de proxy de la consultora</td>
+</tr>
+<tr>
+<td>No conecta con <code>localhost:11434</code></td>
+<td>Ollama no está arrancado</td>
+<td>Abre la aplicación Ollama o ejecuta <code>ollama serve</code></td>
+</tr>
+<tr>
+<td><code>model "granite4:micro" not found</code></td>
+<td>Falta el modelo</td>
+<td><code>ollama pull granite4:micro</code></td>
+</tr>
+<tr>
+<td>Respuestas de más de 30 segundos</td>
+<td>Poca memoria libre</td>
+<td>Cierra aplicaciones y no tengas modelos cargados en LM Studio a la vez</td>
+</tr>
+<tr>
+<td>Errores raros de ficheros bloqueados o de base de datos</td>
+<td>El repositorio está dentro de OneDrive</td>
+<td>Clónalo de nuevo en <code>C:\cursos</code> (paso 3)</td>
+</tr>
+<tr>
+<td>No tienes permisos para instalar</td>
+<td>Portátil gestionado</td>
+<td>Avisa al docente: puedes trabajar contra el servidor compartido, solo necesitas Python y la VPN</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="cada-dia-de-curso">Cada día de curso</h2>
+<p>Al empezar cada sesión:</p>
+<div class="codehilite"><pre><span></span><code><span class="nb">cd </span><span class="n">C</span><span class="p">:\</span><span class="n">cursos</span><span class="p">\</span><span class="n">curso-ia-generativa-agentic-llm-rag-alumnado</span>
+<span class="p">.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">Activate</span><span class="p">.</span><span class="n">ps1</span>
+<span class="n">git</span> <span class="n">pull</span>
+</code></pre></div>
+
+<ul>
+<li>Comprueba que Ollama está funcionando (su icono junto al reloj).</li>
+<li><code>git pull</code> trae los materiales de la sesión. Si se queja de que tienes cambios locales en tus ejercicios, guárdalos antes, actualiza y recupéralos:</li>
+</ul>
+<div class="codehilite"><pre><span></span><code><span class="n">git</span> <span class="n">stash</span>
+<span class="n">git</span> <span class="n">pull</span>
+<span class="n">git</span> <span class="n">stash</span> <span class="n">pop</span>
+</code></pre></div>
+
+<p>Si alguna vez tienes dudas sobre tu entorno, vuelve a ejecutar <code>python comprobar_entorno.py</code>.</p>
+<h2 id="servidor-compartido">Servidor compartido</h2>
+<p>Algunos experimentos usan modelos más grandes en el servidor del curso. El docente te dará la URL y la clave de tu equipo cuando haga falta. Para usarlo, cambia estas dos líneas de tu <code>.env</code>:</p>
+<div class="codehilite"><pre><span></span><code><span class="na">LLM_BASE_URL</span><span class="o">=</span><span class="s">http://servidor-curso:8080/v1</span>
+<span class="na">LLM_API_KEY</span><span class="o">=</span><span class="s">&lt;clave de tu equipo&gt;</span>
+</code></pre></div>
+
+<p>Vuelve a ejecutar <code>python comprobar_entorno.py</code> para comprobarlo. Al terminar, deja otra vez la URL de Ollama local (<code>http://localhost:11434/v1</code>).</p>
+<div class="pie"><a href="index.html">Índice del curso</a></div>
+</main>
+</div>
+<script>
+(function () {
+  var raiz = document.documentElement, guardado = null;
+  try { guardado = localStorage.getItem("tema"); } catch (e) {}
+  if (guardado) raiz.setAttribute("data-theme", guardado);
+  document.addEventListener("click", function (ev) {
+    if (!ev.target.matches("[data-cambiar-tema]")) return;
+    var oscuro = raiz.getAttribute("data-theme") === "dark" ||
+      (!raiz.getAttribute("data-theme") && matchMedia("(prefers-color-scheme: dark)").matches);
+    var nuevo = oscuro ? "light" : "dark";
+    raiz.setAttribute("data-theme", nuevo);
+    try { localStorage.setItem("tema", nuevo); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>

@@ -12,7 +12,7 @@ Al empezar, todos los tests fallan. Es lo esperado: tu trabajo es ponerlos en ve
 
 Es la primera práctica del día y la más importante: sin entorno no hay curso.
 
-1. Instala Python 3.12, Visual Studio Code (con la extensión Python), Git, Ollama y LM Studio. Sigue el apartado 1.5 de los apuntes.
+1. Sigue la guía [`INSTALACION.md`](../../INSTALACION.md) de la raíz del repositorio, paso a paso: Python 3.12, Visual Studio Code (con la extensión Python), Git, Ollama y LM Studio. Los pasos 2 a 7 de este ejercicio la resumen.
 2. Descarga los dos modelos del curso:
 
 ```bash

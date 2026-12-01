@@ -498,6 +498,7 @@ def paginas(ctx: Contexto) -> list[Pagina]:
                             pie_sesion(ctx, n, "_guia"), ficha, profesor=True))
     generales = [
         ("README.md", "curso.html", "El curso"),
+        ("INSTALACION.md", "instalacion.html", "Instalación del entorno"),
         ("proyecto_final/README.md", "proyecto_final.html", "Proyecto final"),
         ("equipos/README.md", "equipos.html", "Equipos y retos"),
         ("equipos/plantilla_proyecto/README.md", "plantilla_proyecto.html", "Plantilla del proyecto"),
@@ -559,7 +560,7 @@ def pagina_indice(ctx: Contexto) -> str:
             enlaces.append((f"sesion_{n:02d}_guia.html", "Guía"))
         tarjetas.append(tarjeta(f"Sesión {n} · {fecha_corta(s)} · {s['modalidad']}", s["titulo"], enlaces))
     recursos = [
-        tarjeta("Curso", "Puesta en marcha y organización", [("curso.html", "Leer")]),
+        tarjeta("Curso", "Puesta en marcha y organización", [("curso.html", "Leer"), ("instalacion.html", "Instalación")]),
         tarjeta("Proyecto", "Proyecto final y rúbrica", [("proyecto_final.html", "Leer")]),
         tarjeta("Equipos", "Equipos, retos y roles", [("equipos.html", "Leer"), ("plantilla_proyecto.html", "Plantilla del proyecto")]),
         tarjeta("Plantillas", "Plantillas de los entregables", [("plantillas.html", "Ver")]),

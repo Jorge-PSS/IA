@@ -54,7 +54,9 @@ Durante el curso trabajarás en uno de tres equipos sobre un cliente ficticio, *
 
 ## Antes del primer día
 
-Necesitas unos 40 GB libres y permisos para instalar programas. Si algo falla, ejecuta el paso 7 y envía la salida al docente **antes del 2 de diciembre**.
+La guía completa, con comprobaciones y solución de problemas, está en [`INSTALACION.md`](INSTALACION.md). La seguiremos juntos en la primera sesión. Este es el resumen.
+
+Necesitas unos 40 GB libres y permisos para instalar programas. Clona el repositorio **fuera de OneDrive o Dropbox** (por ejemplo, en `C:\cursos`).
 
 1. **Python 3.12** desde [python.org](https://www.python.org/downloads/) (en Windows, marca «Add python.exe to PATH»).
 2. **Git** desde [git-scm.com](https://git-scm.com/) y **Visual Studio Code** con la extensión Python.

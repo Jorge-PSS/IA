@@ -1,0 +1,201 @@
+# Instalación del entorno del curso
+
+Esta guía deja tu portátil listo para todo el curso. La haremos juntos en la primera sesión (ejercicio 0). Sigue los pasos en orden y no pases al siguiente hasta que el anterior funcione.
+
+Al terminar tendrás un modelo de lenguaje funcionando **en tu portátil**, sin enviar datos a ningún servicio externo, y el repositorio del curso listo para programar contra él.
+
+| Necesitas | Cuánto |
+| --- | --- |
+| Memoria RAM | 16 GB |
+| Disco libre | 40 GB |
+| Permisos | Instalar programas en el portátil |
+| Tiempo | Unos 45 minutos, la mayor parte en descargas |
+
+Los comandos están pensados para **Windows con PowerShell**. Cuando cambian en macOS o Linux, se indica debajo.
+
+## Paso 1. Instala los programas
+
+Instala estos cinco programas con las opciones por defecto:
+
+| Programa | Para qué | Dónde |
+| --- | --- | --- |
+| Python 3.12 | Lenguaje de los laboratorios | [python.org/downloads](https://www.python.org/downloads/) |
+| Git | Descargar el repositorio y entregar las prácticas | [git-scm.com](https://git-scm.com/) |
+| Visual Studio Code | Editor | [code.visualstudio.com](https://code.visualstudio.com/) |
+| Ollama | Motor que descarga y ejecuta los modelos | [ollama.com/download](https://ollama.com/download) |
+| LM Studio | Interfaz gráfica para explorar modelos | [lmstudio.ai](https://lmstudio.ai/) |
+
+Tres detalles importantes:
+
+- **Python:** en Windows marca la casilla **«Add python.exe to PATH»** en la primera pantalla del instalador. Instala la versión **3.12**. Otras versiones pueden funcionar, pero el curso está probado con esta.
+- **Visual Studio Code:** al abrirlo, instala la extensión **Python** (de Microsoft) desde el panel de extensiones.
+- **Ollama:** tras instalarlo queda funcionando en segundo plano. En Windows verás su icono junto al reloj.
+
+Cierra y vuelve a abrir la terminal para que reconozca los programas nuevos. Comprueba que están todos:
+
+```powershell
+py -3.12 --version
+git --version
+ollama --version
+```
+
+> En macOS o Linux: `python3.12 --version` en lugar de `py -3.12 --version`.
+
+## Paso 2. Descarga los modelos
+
+Los dos modelos que usaremos todo el curso ocupan unos 2,7 GB:
+
+```powershell
+ollama pull granite4:micro
+ollama pull embeddinggemma
+```
+
+- `granite4:micro` es el modelo de chat: rápido en 16 GB y capaz de usar herramientas y responder en JSON.
+- `embeddinggemma` convierte textos en vectores, la base del RAG a partir de la sesión 5.
+
+Pruébalo:
+
+```powershell
+ollama run granite4:micro "Hola, ¿quién eres?"
+```
+
+Si responde, el modelo ya funciona en tu portátil. Si la red va lenta, avisa al docente: hay una copia de los modelos en una memoria USB.
+
+## Paso 3. Descarga el repositorio
+
+> **Importante:** guarda el curso en una carpeta **fuera de OneDrive, Dropbox o Google Drive**. Esos servicios sincronizan miles de ficheros del entorno de Python y bloquean las bases de datos de la sesión 6. Usa, por ejemplo, `C:\cursos`.
+
+```powershell
+mkdir C:\cursos
+cd C:\cursos
+git clone https://github.com/yustech/curso-ia-generativa-agentic-llm-rag-alumnado.git
+cd curso-ia-generativa-agentic-llm-rag-alumnado
+```
+
+> En macOS o Linux: `mkdir -p ~/cursos && cd ~/cursos` y después las dos últimas líneas.
+
+## Paso 4. Crea el entorno virtual e instala las dependencias
+
+El entorno virtual es una copia de Python solo para este curso. Así las bibliotecas del curso no interfieren con las de otros proyectos.
+
+```powershell
+py -3.12 -m venv .venv
+.venv\Scripts\Activate.ps1
+```
+
+> En macOS o Linux: `python3.12 -m venv .venv` y después `source .venv/bin/activate`.
+
+Si PowerShell responde con un error sobre la **directiva de ejecución**, ejecuta esto una vez y vuelve a activar el entorno:
+
+```powershell
+Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+```
+
+Sabrás que el entorno está activo porque la línea de la terminal empieza por `(.venv)`. Con el entorno activo, instala las bibliotecas del curso. Tarda unos minutos:
+
+```powershell
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+## Paso 5. Crea tu configuración
+
+El fichero `.env` indica a qué motor y a qué modelos se conecta tu código. Créalo a partir del ejemplo:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+> En macOS o Linux: `cp .env.example .env`
+
+No hace falta cambiar nada: por defecto apunta a Ollama en tu portátil. El `.env` no se sube a Git, así que más adelante podrás poner en él la clave del servidor compartido sin riesgo.
+
+## Paso 6. Comprueba que todo funciona
+
+```powershell
+python comprobar_entorno.py
+```
+
+Todas las líneas deben terminar en `OK`. Un `AVISO` no impide empezar; un `ERROR` sí, y debajo de cada uno aparece cómo resolverlo. El resultado correcto termina así:
+
+```text
+[OK   ] Chat responde en 4.6 s: «Listo»
+[OK   ] Embeddings funcionan (dimensión 768)
+
+Resultado: 0 errores, 0 avisos.
+Entorno listo para el curso.
+```
+
+**Haz una captura de pantalla de este resultado:** forma parte del entregable de la sesión 1.
+
+## Paso 7. Ejecuta tus primeros ejemplos
+
+```powershell
+python sesion_01_introduccion_ia/ejemplos/01_hola_llm.py
+python sesion_01_introduccion_ia/ejemplos/02_tres_paradigmas.py
+```
+
+El primero hace una pregunta al modelo y muestra cuánto ha tardado y cuántos tokens ha usado. El segundo resuelve el mismo problema con reglas, con machine learning y con un LLM. Lo comentaremos en clase.
+
+## Paso 8. Prepara Visual Studio Code
+
+1. Abre la carpeta del repositorio: **Archivo > Abrir carpeta** y elige `C:\cursos\curso-ia-generativa-agentic-llm-rag-alumnado`.
+2. Pulsa `Ctrl+Mayús+P`, escribe **Python: Select Interpreter** y elige el que contiene `.venv`.
+3. Abre una terminal nueva (**Terminal > Nuevo terminal**). Debe empezar por `(.venv)`.
+
+Desde ahora puedes trabajar siempre desde la terminal de Visual Studio Code.
+
+## Paso 9. LM Studio (opcional hoy, lo usaremos en la sesión 2)
+
+1. Abre LM Studio, busca `granite-4.0-micro` y descarga la versión en formato **GGUF**.
+2. Carga el modelo y hazle la misma pregunta que en el paso 2.
+3. Anota en qué se diferencian la experiencia y la velocidad respecto a Ollama.
+
+No tengas modelos cargados a la vez en Ollama y LM Studio: comparten la memoria del portátil.
+
+## Si algo falla
+
+| Síntoma | Causa probable | Solución |
+| --- | --- | --- |
+| `py` o `python` no se reconoce | Python no está en el PATH o la terminal es anterior a la instalación | Cierra y abre la terminal. Si sigue, reinstala Python marcando «Add python.exe to PATH» |
+| Se abre la Microsoft Store al escribir `python` | Alias de Windows | Usa `py -3.12`, o desactiva el alias en *Configuración > Aplicaciones > Alias de ejecución* |
+| Error de directiva de ejecución al activar `.venv` | PowerShell bloquea scripts | `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` |
+| `ModuleNotFoundError: No module named 'openai'` | El entorno virtual no está activo | `.venv\Scripts\Activate.ps1` y vuelve a ejecutar |
+| `pip install` falla con errores de red o de certificado | Proxy de la red corporativa | Avisa al docente; prueba desde otra red o con la configuración de proxy de la consultora |
+| No conecta con `localhost:11434` | Ollama no está arrancado | Abre la aplicación Ollama o ejecuta `ollama serve` |
+| `model "granite4:micro" not found` | Falta el modelo | `ollama pull granite4:micro` |
+| Respuestas de más de 30 segundos | Poca memoria libre | Cierra aplicaciones y no tengas modelos cargados en LM Studio a la vez |
+| Errores raros de ficheros bloqueados o de base de datos | El repositorio está dentro de OneDrive | Clónalo de nuevo en `C:\cursos` (paso 3) |
+| No tienes permisos para instalar | Portátil gestionado | Avisa al docente: puedes trabajar contra el servidor compartido, solo necesitas Python y la VPN |
+
+## Cada día de curso
+
+Al empezar cada sesión:
+
+```powershell
+cd C:\cursos\curso-ia-generativa-agentic-llm-rag-alumnado
+.venv\Scripts\Activate.ps1
+git pull
+```
+
+- Comprueba que Ollama está funcionando (su icono junto al reloj).
+- `git pull` trae los materiales de la sesión. Si se queja de que tienes cambios locales en tus ejercicios, guárdalos antes, actualiza y recupéralos:
+
+```powershell
+git stash
+git pull
+git stash pop
+```
+
+Si alguna vez tienes dudas sobre tu entorno, vuelve a ejecutar `python comprobar_entorno.py`.
+
+## Servidor compartido
+
+Algunos experimentos usan modelos más grandes en el servidor del curso. El docente te dará la URL y la clave de tu equipo cuando haga falta. Para usarlo, cambia estas dos líneas de tu `.env`:
+
+```ini
+LLM_BASE_URL=http://servidor-curso:8080/v1
+LLM_API_KEY=<clave de tu equipo>
+```
+
+Vuelve a ejecutar `python comprobar_entorno.py` para comprobarlo. Al terminar, deja otra vez la URL de Ollama local (`http://localhost:11434/v1`).
